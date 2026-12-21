@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIM-IoT PIDNAS PC IMM Bojonegoro 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --maroon: #7C1D25;
+      --maroon-dark: #5C141A;
+      --navy: #1E3A5F;
+      --navy-light: #2A4F80;
+      --gold: #D4AF37;
+      --gold-soft: #FDF6E3;
+      --bg: #F4F6F9;
+      --card: #FFFFFF;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #CBD5E1;
+      --green-bg: #DCFCE7;
+      --green-fg: #166534;
+      --blue-bg: #DBEAFE;
+      --blue-fg: #1E40AF;
+      --yellow-bg: #FEF9C3;
+      --yellow-fg: #854D0E;
+      --red-bg: #FEE2E2;
+      --red-fg: #991B1B;
+      --radius: 14px;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, var(--maroon-dark) 0%, var(--maroon) 55%, var(--navy) 100%);
+      color: #fff;
+      padding: 18px 20px 14px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.14);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.01em; }
+    .brand p { font-size: 0.8rem; opacity: 0.92; margin-top: 2px; }
+    .sync-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .badge-sync {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #FACC15; display: inline-block; }
+    .dot.online { background: #4ADE80; }
+    .dot.offline { background: #F87171; }
+    .dot.loading { background: #60A5FA; }
+
+    /* Buttons */
+    .btn {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-gold { background: var(--gold); color: #1E293B; }
+    .btn-gold:hover { background: #E5C150; }
+    .btn-maroon { background: var(--maroon); color: #fff; }
+    .btn-maroon:hover { background: var(--maroon-dark); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-navy:hover { background: var(--navy-light); }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #F1F5F9; }
+    .btn-sm { padding: 5px 10px; font-size: 0.76rem; }
+
+    /* Main Navigation */
+    .main-nav {
+      max-width: 1280px;
+      margin: 16px auto 0;
+      padding: 0 16px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .main-nav::-webkit-scrollbar { display: none; }
+    .nav-btn {
+      background: #fff;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .nav-btn:hover { color: var(--maroon); border-color: var(--maroon); }
+    .nav-btn.active {
+      background: var(--maroon);
+      color: #fff;
+      border-color: var(--maroon);
+      box-shadow: 0 4px 12px rgba(124, 29, 37, 0.25);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1280px;
+      margin: 16px auto 48px;
+      padding: 0 16px;
+    }
+    .tab-panel { display: none; animation: fadeIn 0.22s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--card);
+      border: 1px solid #E2E8F0;
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--maroon);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .hero-box {
+      background: linear-gradient(135deg, var(--gold-soft) 0%, #FFFFFF 100%);
+      border: 1px solid #F3E5AB;
+      border-left: 6px solid var(--maroon);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    .hero-box h2 { font-size: 1.2rem; color: var(--maroon); margin-bottom: 8px; font-weight: 800; }
+    .hero-box p { font-size: 0.9rem; color: var(--text); margin-bottom: 10px; }
+    .hero-box p:last-child { margin-bottom: 0; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .kpi-card {
+      background: #fff;
+      border: 1px solid #E2E8F0;
+      border-top: 4px solid var(--navy);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .kpi-card.maroon { border-top-color: var(--maroon); }
+    .kpi-card.gold { border-top-color: var(--gold); }
+    .kpi-card.green { border-top-color: #16A34A; }
+    .kpi-card.blue { border-top-color: #2563EB; }
+    .kpi-card.red { border-top-color: #DC2626; }
+    .kpi-label { font-size: 0.74rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .kpi-value { font-size: 1.55rem; font-weight: 800; color: var(--text); margin-top: 4px; }
+
+    /* Sub Tabs (dari kode unggahan) */
+    .sub-nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #E2E8F0;
+      padding-bottom: 10px;
+    }
+    .sub-btn {
+      background: #F1F5F9;
+      color: var(--text);
+      border: 1px solid transparent;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .sub-btn:hover { background: #E2E8F0; color: var(--maroon); }
+    .sub-btn.active { background: var(--navy); color: #fff; box-shadow: 0 3px 10px rgba(30, 58, 95, 0.22); }
+    .sub-panel { display: none; }
+    .sub-panel.active { display: block; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid #E2E8F0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; background: #fff; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid #E2E8F0; text-align: left; vertical-align: middle; }
+    th { background: var(--navy); color: #fff; font-weight: 600; white-space: nowrap; }
+    tr:nth-child(even) td { background: #F8FAFC; }
+    tr:hover td { background: #FDF6E3; }
+    .text-center { text-align: center; }
+
+    /* Badges */
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+    .badge-A { background: var(--green-bg); color: var(--green-fg); }
+    .badge-B { background: var(--blue-bg); color: var(--blue-fg); }
+    .badge-C { background: var(--red-bg); color: var(--red-fg); }
+
+    /* Forms & Filters */
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center; }
+    input[type="text"], input[type="number"], select, textarea {
+      font-family: inherit;
+      font-size: 0.84rem;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+    }
+    input:focus, select:focus, textarea:focus { outline: 2px solid rgba(124,29,37,0.2); border-color: var(--maroon); }
+    .field-group { margin-bottom: 12px; }
+    .field-group label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 4px; color: var(--navy); }
+
+    /* Score Buttons 1-4 (dari kode unggahan) */
+    .score-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      background: #fff;
+    }
+    .score-label { font-weight: 600; font-size: 0.85rem; }
+    .score-cat { font-size: 0.72rem; color: var(--muted); display: block; }
+    .score-btns { display: flex; gap: 6px; }
+    .score-btn {
+      width: 38px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .score-btn.active { background: var(--maroon); color: #fff; border-color: var(--maroon); }
+    .score-btn:hover { border-color: var(--maroon); }
+
+    /* Arabic & Tajwid Styling */
+    .arabic-box {
+      font-family: 'Amiri', serif;
+      font-size: 1.95rem;
+      line-height: 2.65;
+      direction: rtl;
+      text-align: right;
+      background: var(--gold-soft);
+      padding: 18px 22px;
+      border-radius: 12px;
+      border: 1px solid #F3E5AB;
+      margin: 12px 0;
+      color: #0F172A;
+    }
+    .tajwid-legend { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 14px; }
+    .taj-pill { font-size: 0.74rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; color: #fff; }
+    .tw-mad         { color: #1D4ED8; font-weight: 700; }
+    .tw-qalqalah    { color: #059669; font-weight: 700; }
+    .tw-idgham-bi   { color: #DC2626; font-weight: 700; }
+    .tw-idgham-bila { color: #7C3AED; font-weight: 700; }
+    .tw-ikhfa       { color: #D97706; font-weight: 700; }
+    .tw-idzhar      { color: #0F766E; font-weight: 700; }
+    .tw-iqlab       { color: #BE185D; font-weight: 700; }
+    .tw-ikhfa-sy    { color: #9333EA; font-weight: 700; }
+    .tw-idzhar-sy   { color: #334155; font-weight: 700; }
+    .no-tajwid .tw-mad, .no-tajwid .tw-qalqalah, .no-tajwid .tw-idgham-bi,
+    .no-tajwid .tw-idgham-bila, .no-tajwid .tw-ikhfa, .no-tajwid .tw-idzhar,
+    .no-tajwid .tw-iqlab, .no-tajwid .tw-ikhfa-sy, .no-tajwid .tw-idzhar-sy {
+      color: inherit !important; font-weight: inherit !important;
+    }
+
+    .ayat-card {
+      background: #fff;
+      border: 1px solid #E2E8F0;
+      border-top: 4px solid var(--maroon);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .ayat-card.hadis { border-top-color: var(--gold); }
+    .ayat-card.hpt { border-top-color: var(--navy); }
+    .ayat-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .ayat-head h3 { font-size: 1.05rem; color: var(--maroon); font-weight: 800; }
+    .ayat-card.hadis .ayat-head h3 { color: #9A7B16; }
+    .ayat-card.hpt .ayat-head h3 { color: var(--navy); }
+    .tag-tema { font-size: 0.74rem; font-weight: 700; background: #F1F5F9; color: var(--navy); padding: 3px 10px; border-radius: 999px; }
+    .terjemah-box { font-size: 0.9rem; color: var(--text); background: #F8FAFC; padding: 12px 14px; border-radius: 8px; border-left: 4px solid var(--navy); margin-bottom: 10px; }
+    .konteks-box { font-size: 0.88rem; color: var(--text); background: #FDF6E3; padding: 12px 14px; border-radius: 8px; border-left: 4px solid var(--gold); margin-bottom: 10px; }
+    .tajwid-detail { font-size: 0.8rem; color: var(--text); background: #fff; border: 1px dashed var(--border); border-radius: 8px; padding: 10px 12px; }
+    .tajwid-detail strong { color: var(--navy); }
+
+    /* Chart */
+    .chart-wrap { position: relative; height: 280px; width: 100%; }
+
+    /* Games */
+    .f100-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-radius: 8px; margin-bottom: 8px; font-weight: 700; font-size: 0.88rem; cursor: pointer; transition: 0.2s; }
+    .f100-row.closed { background: #E2E8F0; color: var(--muted); }
+    .f100-row.open { background: var(--navy); color: #fff; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #1E293B;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 200;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast.success { background: #166534; }
+    .toast.error { background: #991B1B; }
+
+    footer { text-align: center; font-size: 0.78rem; color: var(--muted); padding: 20px 16px 32px; }
+  
+    .dalil-toggle-btn {
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--maroon);
+      background: #fff;
+      color: var(--maroon);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .dalil-toggle-btn:hover { background: var(--maroon); color: #fff; }
+    .dalil-toggle-btn.open { background: var(--maroon); color: #fff; }
+    .ayat-card.hadis .dalil-toggle-btn { border-color: #9A7B16; color: #9A7B16; }
+    .ayat-card.hadis .dalil-toggle-btn:hover,
+    .ayat-card.hadis .dalil-toggle-btn.open { background: #9A7B16; color: #fff; }
+    .dalil-body { display: none; margin-top: 12px; animation: fadeIn 0.2s ease; }
+    .dalil-body.open { display: block; }
+
+  
+    .game-thumb {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid #E2E8F0;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .game-thumb:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+    }
+    .game-thumb-banner {
+      padding: 26px 20px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+    }
+    .game-thumb-banner.family {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    }
+    .game-thumb-banner.tts {
+      background: linear-gradient(135deg, var(--maroon-dark) 0%, var(--maroon) 100%);
+    }
+    .game-thumb-icon {
+      font-size: 2.2rem;
+      line-height: 1;
+    }
+    .game-thumb-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.2);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .game-thumb-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+    .game-thumb-body h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .game-thumb-body p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.6;
+      flex: 1;
+    }
+    .btn-play {
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 10px 18px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.18s ease;
+    }
+    .btn-play.navy { background: var(--navy); color: #fff; }
+    .btn-play.navy:hover { background: var(--navy-light); }
+    .btn-play.maroon { background: var(--maroon); color: #fff; }
+    .btn-play.maroon:hover { background: var(--maroon-dark); }
+
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <h1>SIM-IoT PIDNAS PC IMM Bojonegoro 2026</h1>
+        <p>Intelektualitas Profetik — Membentuk Instruktur Cendekia untuk Perkaderan yang Membumi dan Berdampak</p>
+      </div>
+      <div class="sync-bar">
+        <span class="badge-sync" id="syncStatus"><span class="dot" id="syncDot"></span> <span id="syncText">Menyiapkan koneksi...</span></span>
+        <button class="btn btn-gold btn-sm" id="btnSyncNow">🔄 Sinkronkan Data</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVIGASI UTAMA -->
+  <nav class="main-nav" id="mainNav">
+    <button class="nav-btn active" data-tab="beranda">1. Beranda</button>
+    <button class="nav-btn" data-tab="ayat-hadis">2. Ayat-ayat Perkaderan &amp; Hadis</button>
+    <button class="nav-btn" data-tab="hpt">3. Bacaan Sholat (HPT)</button>
+    <button class="nav-btn" data-tab="games">4. Games Ke-IoT-an</button>
+    <button class="nav-btn" data-tab="tadabur">5. Konsep Tadabur Makna</button>
+    <button class="nav-btn" data-tab="penilaian">6. Absensi &amp; Penilaian</button>
+  </nav>
+
+  <main class="container">
+
+    <!-- ==================== 1. BERANDA ==================== -->
+    <section class="tab-panel active" id="tab-beranda">
+      <div class="hero-box">
+        <h2>Grand Design Kegiatan IoT dalam PIDNAS PC IMM Bojonegoro 2026</h2>
+        <p>
+          <strong>Pelatihan Instruktur Dasar Nasional (PIDNAS)</strong> PC IMM Bojonegoro 2026 mengusung tema besar <em>“Intelektualitas Profetik: Membentuk Instruktur Cendekia untuk Perkaderan yang Membumi dan Berdampak”</em>. Dalam ekosistem perkaderan Ikatan Mahasiswa Muhammadiyah, ruang <strong>Imam of Training (IoT)</strong> berperan sebagai kompas spiritual, pembiasaan adab profetik, serta penguatan tradisi literasi Qur'ani bagi seluruh calon instruktur.
+        </p>
+        <p>
+          Seluruh input penilaian melalui web ini terhubung langsung ke <strong>Google Spreadsheet</strong> (hasil konversi master <code>Form_Penilaian_IoT_PIDNAS_2026-v5.xlsx</code>). Bobot penilaian otomatis: <strong>Absensi 20%</strong>, <strong>Hafalan 30%</strong>, <strong>Games Sesi 1 12,5%</strong>, <strong>Games Sesi 2 12,5%</strong>, dan <strong>Tadabur Makna 25%</strong>.
+        </p>
+      </div>
+
+      <!-- GRAFIK PROGRES HAFALAN -->
+      <div class="card">
+        <div class="card-title">
+          <span>Grafik Progres Ketuntasan Hafalan Ayat &amp; Hadis</span>
+          <span style="font-size:0.76rem; font-weight:600; color:var(--muted);" id="lastUpdated">Data sinkron real-time</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="hafalanChart"></canvas>
+        </div>
+      </div>
+
+      <!-- JADWAL KEGIATAN -->
+      <div class="card">
+        <div class="card-title">Jadwal Kegiatan IoT (Rabu–Sabtu, 23–26 Desember 2026)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Slot</th>
+                <th>Hari / Tanggal</th>
+                <th>Waktu (WIB)</th>
+                <th>Agenda Forum IoT</th>
+                <th>Fokus Penilaian</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Sesi 1</strong></td><td>Rabu, 23 Des 2026</td><td>17.00 – 20.00</td><td>Orientasi IoT &amp; Pembagian Kelompok</td><td>Absensi S1 &amp; Kontrak Belajar</td></tr>
+              <tr><td><strong>Sesi 2</strong></td><td>Kamis, 24 Des 2026</td><td>04.00 – 05.00</td><td>Setoran Hafalan Ayat &amp; Bacaan HPT</td><td>Absensi S2 &amp; Setoran Hafalan</td></tr>
+              <tr><td><strong>Sesi 3</strong></td><td>Kamis, 24 Des 2026</td><td>17.00 – 20.00</td><td>Games Ke-IoT-an Sesi 1 (Family 100)</td><td>Absensi S3 &amp; Poin Games 1</td></tr>
+              <tr><td><strong>Sesi 4</strong></td><td>Jum'at, 25 Des 2026</td><td>04.00 – 05.30</td><td>Tadabur Makna Sesi 1 (Kelompok 1–3)</td><td>Absensi S4 &amp; Rubrik Tadabur</td></tr>
+              <tr><td><strong>Sesi 5</strong></td><td>Jum'at, 25 Des 2026</td><td>17.00 – 20.00</td><td>Games Ke-IoT-an Sesi 2 (TTS)</td><td>Absensi S5 &amp; Poin Games 2</td></tr>
+              <tr><td><strong>Sesi 6</strong></td><td>Sabtu, 26 Des 2026</td><td>04.00 – 05.00</td><td>Tadabur Sesi 2 (Kel. 4–6) &amp; Evaluasi</td><td>Absensi S6 &amp; Rekap Akhir (A–C)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. AYAT & HADIS ==================== -->
+    <section class="tab-panel" id="tab-ayat-hadis">
+      <div class="card">
+        <div class="card-title">
+          <span>Panduan Warna Hukum Tajwid Dasar</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-navy btn-sm" id="btnToggleAllDalil">Buka Semua Dalil</button>
+            <button class="btn btn-outline btn-sm" id="btnToggleTajwid">Sembunyikan Warna Tajwid</button>
+          </div>
+        </div>
+        <div class="tajwid-legend">
+          <span class="taj-pill" style="background:#1D4ED8">Mad (Thabi'i/Wajib/Jaiz)</span>
+          <span class="taj-pill" style="background:#059669">Qalqalah</span>
+          <span class="taj-pill" style="background:#DC2626">Idgham Bighunnah</span>
+          <span class="taj-pill" style="background:#7C3AED">Idgham Bilaghunnah</span>
+          <span class="taj-pill" style="background:#D97706">Ikhfa' Hakiki</span>
+          <span class="taj-pill" style="background:#0F766E">Idzhar Halqi</span>
+          <span class="taj-pill" style="background:#BE185D">Iqlab</span>
+          <span class="taj-pill" style="background:#9333EA">Ikhfa' Syafawi</span>
+          <span class="taj-pill" style="background:#334155">Idzhar Syafawi</span>
+        </div>
+      </div>
+      <div id="ayatHadisContainer"></div>
+    </section>
+
+    <!-- ==================== 3. BACAAN SHOLAT HPT ==================== -->
+    <section class="tab-panel" id="tab-hpt">
+      <div class="card" style="background:linear-gradient(135deg,#EEF2FF 0%,#FFFFFF 100%); border-left:6px solid var(--navy);">
+        <h2 style="font-size:1.1rem; color:var(--navy); font-weight:800; margin-bottom:4px;">Enam Bacaan Salat Sesuai HPT Muhammadiyah</h2>
+        <p style="font-size:0.86rem; color:var(--muted);">Standar bacaan wajib bagi calon instruktur PIDNAS 2026 berdasarkan Himpunan Putusan Tarjih (HPT) Muhammadiyah.</p>
+      </div>
+      <div id="hptContainer"></div>
+    </section>
+
+    <!-- ==================== 4. GAMES ==================== -->
+    <section class="tab-panel" id="tab-games">
+      <div class="grid-2">
+        <!-- Thumbnail 1: Family 100 Keislaman -->
+        <div class="game-thumb">
+          <div class="game-thumb-banner family">
+            <span class="game-thumb-badge">Games Sesi 1</span>
+            <div class="game-thumb-icon">🏆</div>
+            <h3 style="font-size:1.3rem; font-weight:800;">Family 100 Keislaman</h3>
+          </div>
+          <div class="game-thumb-body">
+            <h3>Family 100 Keislaman</h3>
+            <p>
+              Permainan kuis beregu yang menguji kekompakan, kecepatan berpikir, serta wawasan keislaman dan nilai-nilai perkaderan IMM. Setiap kelompok berlomba menebak jawaban terpopuler dari pertanyaan seputar akidah, ibadah, dan keteladanan instruktur profetik dalam tiga ronde penuh keseruan.
+            </p>
+            <a href="#" class="btn-play navy" id="btnPlayFamily100">▶ Mainkan</a>
+          </div>
+        </div>
+
+        <!-- Thumbnail 2: TTS Kemuhammadiyahan -->
+        <div class="game-thumb">
+          <div class="game-thumb-banner tts">
+            <span class="game-thumb-badge">Games Sesi 2</span>
+            <div class="game-thumb-icon">🧩</div>
+            <h3 style="font-size:1.3rem; font-weight:800;">TTS Kemuhammadiyahan</h3>
+          </div>
+          <div class="game-thumb-body">
+            <h3>TTS Kemuhammadiyahan</h3>
+            <p>
+              Teka-teki silang interaktif yang dirancang untuk mengasah ketelitian dan memperkaya khazanah pengetahuan tentang sejarah Muhammadiyah, IMM, Himpunan Putusan Tarjih (HPT), serta istilah-istilah keislaman. Selesaikan seluruh kolom mendatar dan menurun dengan cepat dan tepat!
+            </p>
+            <a href="https://puzzel.org/id/crossword/play?p=-OsAT7uijAOSSPSii8VK" target="_blank" rel="noopener noreferrer" class="btn-play maroon">▶ Mainkan</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. KONSEP TADABUR MAKNA ==================== -->
+    <section class="tab-panel" id="tab-tadabur">
+      <div class="hero-box">
+        <h2>Konsep Tadabur Makna</h2>
+        <p>
+          <strong>Tadabur Makna</strong> merupakan ruang refleksi dan pendalaman nilai-nilai Al-Qur'an yang dilaksanakan secara berkelompok pada sesi Subuh (Sesi 4 dan Sesi 6). Melalui kegiatan ini, setiap kelompok tidak sekadar membaca dan menerjemahkan ayat perkaderan, tetapi juga menggali makna pokok berdasarkan rujukan tafsir, mengaitkannya dengan realitas dan tantangan perkaderan IMM hari ini, serta menyajikannya secara kreatif dan komunikatif sebagai ikhtiar membumikan <em>intelektualitas profetik</em>.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Pembagian Kelompok &amp; Tema Ayat Tadabur Makna</div>
+        <div class="grid-3">
+          <div class="ayat-card" style="margin:0;"><div class="ayat-head"><h3>Kelompok 1</h3><span class="tag-tema">Sesi 4</span></div><p style="font-size:0.85rem;"><strong>QS. Al-Baqarah: 148</strong><br/>Fastabiqul Khairat — Kompetisi Kebaikan dalam Gerakan Kader</p></div>
+          <div class="ayat-card" style="margin:0;"><div class="ayat-head"><h3>Kelompok 2</h3><span class="tag-tema">Sesi 4</span></div><p style="font-size:0.85rem;"><strong>QS. Ali 'Imran: 104</strong><br/>Gerakan Organisasi &amp; Dakwah Amar Ma'ruf Nahi Munkar</p></div>
+          <div class="ayat-card" style="margin:0;"><div class="ayat-head"><h3>Kelompok 3</h3><span class="tag-tema">Sesi 4</span></div><p style="font-size:0.85rem;"><strong>QS. Ali 'Imran: 110</strong><br/>Identitas Profetik &amp; Konstruksi Khaira Ummah</p></div>
+          <div class="ayat-card" style="margin:0;"><div class="ayat-head"><h3>Kelompok 4</h3><span class="tag-tema">Sesi 6</span></div><p style="font-size:0.85rem;"><strong>QS. An-Nisa': 9</strong><br/>Urgensi Kaderisasi &amp; Menyiapkan Generasi Pelanjut yang Kuat</p></div>
+          <div class="ayat-card" style="margin:0;"><div class="ayat-head"><h3>Kelompok 5</h3><span class="tag-tema">Sesi 6</span></div><p style="font-size:0.85rem;"><strong>QS. Al-Ahzab: 21</strong><br/>Keteladanan (Uswah Hasanah) sebagai Ruh Kepemimpinan Instruktur</p></div>
+          <div class="ayat-card" style="margin:0;"><div class="ayat-head"><h3>Kelompok 6</h3><span class="tag-tema">Sesi 6</span></div><p style="font-size:0.85rem;"><strong>QS. Al-'Alaq: 1–5</strong><br/>Tradisi Keilmuan, Literasi Profetik &amp; Pembebasan</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. ABSENSI & PENILAIAN (PERSIS KODE UNGGAHAN) ==================== -->
+    <section class="tab-panel" id="tab-penilaian">
+      <div class="card">
+        <div class="sub-nav" id="penilaianSubNav">
+          <button class="sub-btn active" data-sub="rekap">Rekap &amp; Predikat (A–C)</button>
+          <button class="sub-btn" data-sub="absensi">Absensi S1–S6</button>
+          <button class="sub-btn" data-sub="input-hafalan">Input Hafalan (1–4)</button>
+          <button class="sub-btn" data-sub="penilaian-games">Penilaian Games</button>
+          <button class="sub-btn" data-sub="penilaian-tadabur">Penilaian Tadabur Makna</button>
+        </div>
+
+        <!-- SUB-TAB A: REKAP & PREDIKAT -->
+        <div class="sub-panel active" id="sub-rekap">
+          <div class="kpi-grid">
+            <div class="kpi-card maroon"><div class="kpi-label">Total Peserta</div><div class="kpi-value" id="kpiTotal">0</div></div>
+            <div class="kpi-card"><div class="kpi-label">Rata-rata Nilai</div><div class="kpi-value" id="kpiAvg">0.00</div></div>
+            <div class="kpi-card green"><div class="kpi-label">Sangat Baik (A)</div><div class="kpi-value" id="kpiA">0</div></div>
+            <div class="kpi-card blue"><div class="kpi-label">Baik (B)</div><div class="kpi-value" id="kpiB">0</div></div>
+            <div class="kpi-card red"><div class="kpi-label">Kurang (C)</div><div class="kpi-value" id="kpiC">0</div></div>
+          </div>
+          <div class="filters">
+            <input type="text" id="filterSearch" placeholder="Cari nama atau ID peserta..." style="min-width:220px;" />
+            <select id="filterKelompok">
+              <option value="">Semua Kelompok</option>
+              <option value="Kelompok 1">Kelompok 1</option>
+              <option value="Kelompok 2">Kelompok 2</option>
+              <option value="Kelompok 3">Kelompok 3</option>
+              <option value="Kelompok 4">Kelompok 4</option>
+              <option value="Kelompok 5">Kelompok 5</option>
+              <option value="Kelompok 6">Kelompok 6</option>
+            </select>
+            <select id="filterPredikat">
+              <option value="">Semua Predikat</option>
+              <option value="A">A (85–100)</option>
+              <option value="B">B (75–84.99)</option>
+              <option value="C">C (&lt; 75)</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nama Peserta</th>
+                  <th>Asal Delegasi</th>
+                  <th>Kelompok</th>
+                  <th class="text-center">Nilai Total</th>
+                  <th class="text-center">Predikat</th>
+                  <th>Catatan dari IoT</th>
+                </tr>
+              </thead>
+              <tbody id="rekapTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SUB-TAB B: ABSENSI S1-S6 -->
+        <div class="sub-panel" id="sub-absensi">
+          <div class="filters">
+            <input type="text" id="filterAbsSearch" placeholder="Cari nama peserta..." style="min-width:220px;" />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nama</th>
+                  <th>Kel.</th>
+                  <th>S1</th><th>S2</th><th>S3</th><th>S4</th><th>S5</th><th>S6</th>
+                  <th class="text-center">%</th>
+                  <th class="text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="absTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SUB-TAB C: INPUT HAFALAN (1-4) -->
+        <div class="sub-panel" id="sub-input-hafalan">
+          <div class="grid-3" style="margin-bottom:14px;">
+            <div class="card" style="margin:0; border-top:4px solid var(--maroon); padding:12px;">
+              <strong style="font-size:0.82rem; color:var(--maroon);">Rubrik Bacaan Ayat (1–4)</strong>
+              <ul style="font-size:0.75rem; margin-left:16px; margin-top:4px;">
+                <li>1 = Mengulang hafalan 3x atau lebih</li>
+                <li>2 = Mengulang hafalan 1–2x</li>
+                <li>3 = Tidak mengulang &amp; lancar</li>
+                <li>4 = Hafal beserta terjemahnya</li>
+              </ul>
+            </div>
+            <div class="card" style="margin:0; border-top:4px solid var(--gold); padding:12px;">
+              <strong style="font-size:0.82rem; color:#9A7B16;">Rubrik Bacaan Hadis (1–4)</strong>
+              <ul style="font-size:0.75rem; margin-left:16px; margin-top:4px;">
+                <li>1 = Mengulang hafalan 3x atau lebih</li>
+                <li>2 = Mengulang hafalan 1–2x</li>
+                <li>3 = Lancar matan Bahasa Indonesia</li>
+                <li>4 = Hafal Bahasa Indonesia &amp; Teks Arab</li>
+              </ul>
+            </div>
+            <div class="card" style="margin:0; border-top:4px solid var(--navy); padding:12px;">
+              <strong style="font-size:0.82rem; color:var(--navy);">Rubrik Bacaan Salat HPT (1–4)</strong>
+              <ul style="font-size:0.75rem; margin-left:16px; margin-top:4px;">
+                <li>1 = Tidak menghafal satu pun bacaan</li>
+                <li>2 = Menghafal hanya 2 bacaan</li>
+                <li>3 = Menghafal hanya 4 bacaan</li>
+                <li>4 = Menghafal semua bacaan sesuai HPT</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="filters">
+            <label for="hafParticipantSelect" style="font-weight:700; font-size:0.86rem;">Pilih Peserta:</label>
+            <select id="hafParticipantSelect" style="min-width:260px;"></select>
+            <button class="btn btn-maroon" id="btnSaveHafalan">💾 Simpan Hafalan ke Sheet</button>
+          </div>
+          <div id="hafScoresContainer"></div>
+        </div>
+
+        <!-- SUB-TAB D: PENILAIAN GAMES -->
+        <div class="sub-panel" id="sub-penilaian-games">
+          <div class="filters">
+            <label for="grpSelect" style="font-weight:700; font-size:0.86rem;">Pilih Kelompok:</label>
+            <select id="grpSelect" style="min-width:240px;">
+              <option value="Kelompok 1">Kelompok 1 — QS. Al-Baqarah: 148</option>
+              <option value="Kelompok 2">Kelompok 2 — QS. Ali 'Imran: 104</option>
+              <option value="Kelompok 3">Kelompok 3 — QS. Ali 'Imran: 110</option>
+              <option value="Kelompok 4">Kelompok 4 — QS. An-Nisa': 9</option>
+              <option value="Kelompok 5">Kelompok 5 — QS. Al-Ahzab: 21</option>
+              <option value="Kelompok 6">Kelompok 6 — QS. Al-'Alaq: 1–5</option>
+            </select>
+          </div>
+
+          <div class="grid-2">
+            <div class="card" style="margin:0;">
+              <div class="card-title">Games Sesi 1: Family 100 Keislaman</div>
+              <div class="grid-2">
+                <div class="field-group"><label>Ronde 1 (Maks 100)</label><input type="number" id="g1_r1" min="0" max="100" value="0" /></div>
+                <div class="field-group"><label>Ronde 2 (Maks 100)</label><input type="number" id="g1_r2" min="0" max="100" value="0" /></div>
+                <div class="field-group"><label>Ronde 3 (Maks 100)</label><input type="number" id="g1_r3" min="0" max="100" value="0" /></div>
+                <div class="field-group"><label>Bonus Sportivitas</label><input type="number" id="g1_bn" min="0" max="50" value="0" /></div>
+              </div>
+              <button class="btn btn-navy" id="btnSaveG1">💾 Simpan Poin Family 100</button>
+            </div>
+
+            <div class="card" style="margin:0;">
+              <div class="card-title">Games Sesi 2: TTS Kemuhammadiyahan</div>
+              <div class="grid-2">
+                <div class="field-group"><label>Skor Mendatar (Maks 100)</label><input type="number" id="g2_m" min="0" max="100" value="0" /></div>
+                <div class="field-group"><label>Skor Menurun (Maks 100)</label><input type="number" id="g2_n" min="0" max="100" value="0" /></div>
+                <div class="field-group"><label>Bonus Kecepatan</label><input type="number" id="g2_bn" min="0" max="50" value="0" /></div>
+              </div>
+              <button class="btn btn-maroon" id="btnSaveG2">💾 Simpan Poin TTS</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB E: PENILAIAN TADABUR MAKNA -->
+        <div class="sub-panel" id="sub-penilaian-tadabur">
+          <div class="filters">
+            <label for="tadGrpSelect" style="font-weight:700; font-size:0.86rem;">Pilih Kelompok:</label>
+            <select id="tadGrpSelect" style="min-width:240px;">
+              <option value="Kelompok 1">Kelompok 1 — QS. Al-Baqarah: 148</option>
+              <option value="Kelompok 2">Kelompok 2 — QS. Ali 'Imran: 104</option>
+              <option value="Kelompok 3">Kelompok 3 — QS. Ali 'Imran: 110</option>
+              <option value="Kelompok 4">Kelompok 4 — QS. An-Nisa': 9</option>
+              <option value="Kelompok 5">Kelompok 5 — QS. Al-Ahzab: 21</option>
+              <option value="Kelompok 6">Kelompok 6 — QS. Al-'Alaq: 1–5</option>
+            </select>
+          </div>
+
+          <div class="card" style="margin-bottom:14px;">
+            <div class="card-title">Penilaian Tadabur Makna (Skala 1–4)</div>
+            <p style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;">
+              <strong>Skala:</strong> 1 = Kurang &bull; 2 = Cukup &bull; 3 = Baik &bull; 4 = Sangat Baik
+            </p>
+            <div class="grid-3">
+              <div>
+                <h4 style="font-size:0.86rem; color:var(--maroon); margin-bottom:8px;">Afektif (AF-1 s/d AF-4)</h4>
+                <div class="field-group"><label>AF-1 Adab &amp; Kekhusyukan</label><input type="number" id="tad_af1" min="1" max="4" value="3" /></div>
+                <div class="field-group"><label>AF-2 Kerjasama Tim</label><input type="number" id="tad_af2" min="1" max="4" value="3" /></div>
+                <div class="field-group"><label>AF-3 Kedisiplinan Waktu</label><input type="number" id="tad_af3" min="1" max="4" value="3" /></div>
+                <div class="field-group"><label>AF-4 Tanggung Jawab Amanah</label><input type="number" id="tad_af4" min="1" max="4" value="3" /></div>
+              </div>
+              <div>
+                <h4 style="font-size:0.86rem; color:var(--navy); margin-bottom:8px;">Kognitif (KG-1 s/d KG-4)</h4>
+                <div class="field-group"><label>KG-1 Akurasi Terjemah</label><input type="number" id="tad_kg1" min="1" max="4" value="3" /></div>
+                <div class="field-group"><label>KG-2 Kedalaman Tafsir</label><input type="number" id="tad_kg2" min="1" max="4" value="3" /></div>
+                <div class="field-group"><label>KG-3 Kontekstualisasi Perkaderan</label><input type="number" id="tad_kg3" min="1" max="4" value="3" /></div>
+                <div class="field-group"><label>KG-4 Ketepatan Argumen</label><input type="number" id="tad_kg4" min="1" max="4" value="3" /></div>
+              </div>
+              <div>
+                <h4 style="font-size:0.86rem; color:#374151; margin-bottom:8px;">Psikomotorik (PS-1 s/d PS-3)</h4>
+                <div class="field-group"><label>PS-1 Kreativitas Media</label><input type="number" id="tad_ps1" min="1" max="4" value="3" /></div>
+                <div class="field-group"><label>PS-2 Kualitas Presentasi</label><input type="number" id="tad_ps2" min="1" max="4" value="3" /></div>
+                <div class="field-group"><label>PS-3 Manajemen Tanya Jawab</label><input type="number" id="tad_ps3" min="1" max="4" value="3" /></div>
+              </div>
+            </div>
+            <button class="btn btn-gold" id="btnSaveTadabur">💾 Simpan Nilai Tadabur Makna</button>
+          </div>
+
+          <!-- Rubrik / Indikator Objektif Penilaian Tadabur Makna -->
+          <div class="card" style="margin:0;">
+            <div class="card-title">Rubrik / Indikator Objektif Penilaian Tadabur Makna (1–4)</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Dimensi</th>
+                    <th>Kode</th>
+                    <th>Aspek Penilaian</th>
+                    <th>Indikator Objektif (Skor 4 = Sangat Baik / Skor 3 = Sebagian Besar / Skor 2 = Dasar / Skor 1 = Belum Muncul)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong style="color:var(--maroon);">Afektif</strong></td>
+                    <td><strong>AF-1</strong></td>
+                    <td>Adab &amp; Kekhusyukan</td>
+                    <td>Membuka &amp; menutup sesi dengan salam/doa, bersikap santun selama tadabur, dan menjaga ketenangan saat ayat dibacakan.</td>
+                  </tr>
+                  <tr>
+                    <td><strong style="color:var(--maroon);">Afektif</strong></td>
+                    <td><strong>AF-2</strong></td>
+                    <td>Kerjasama Tim</td>
+                    <td>Seluruh anggota kelompok terlibat berkontribusi aktif, tidak didominasi 1–2 orang, dan saling mendukung saat paparan.</td>
+                  </tr>
+                  <tr>
+                    <td><strong style="color:var(--maroon);">Afektif</strong></td>
+                    <td><strong>AF-3</strong></td>
+                    <td>Kedisiplinan Waktu</td>
+                    <td>Hadir tepat waktu pada sesi Subuh dan menyelesaikan paparan sesuai alokasi durasi 7–8 menit tanpa molor.</td>
+                  </tr>
+                  <tr>
+                    <td><strong style="color:var(--maroon);">Afektif</strong></td>
+                    <td><strong>AF-4</strong></td>
+                    <td>Tanggung Jawab Amanah</td>
+                    <td>Materi dan media kreatif dikumpulkan sebelum tenggat dan siap digunakan tanpa kendala teknis yang tidak disiapkan.</td>
+                  </tr>
+                  <tr>
+                    <td><strong style="color:var(--navy);">Kognitif</strong></td>
+                    <td><strong>KG-1</strong></td>
+                    <td>Akurasi Terjemah</td>
+                    <td>Terjemahan ayat tepat sesuai rujukan resmi dan mampu menyoroti minimal 2–3 kata kunci utama ayat.</td>
+                  </tr>
+                  <tr>
+                    <td><strong style="color:var(--navy);">Kognitif</strong></td>
+                    <td><strong>KG-2</strong></td>
+                    <td>Kedalaman Tafsir</td>
+                    <td>Mencantumkan minimal 1 rujukan kitab tafsir (mufasir Indonesia/klasik) dan menjelaskan asbabun nuzul/makna pokok secara runtut.</td>
+                  </tr>
+                  <tr>
+                    <td><strong style="color:var(--navy);">Kognitif</strong></td>
+                    <td><strong>KG-3</strong></td>
+                    <td>Kontekstualisasi Perkaderan</td>
+                    <td>Mengaitkan pesan ayat secara tajam dengan minimal 1 problem realitas perkaderan IMM hari ini dan menawarkan gagasan aksi.</td>
+                  </tr>
+                  <tr>
+                    <td><strong style="color:var(--navy);">Kognitif</strong></td>
+                    <td><strong>KG-4</strong></td>
+                    <td>Ketepatan Argumen</td>
+                    <td>Jawaban saat sesi diskusi logis, berbasis dalil/rujukan, dan tidak menyimpang dari konteks tema.</td>
+                  </tr>
+                  <tr>
+                    <td><strong style="color:#374151;">Psikomotorik</strong></td>
+                    <td><strong>PS-1</strong></td>
+                    <td>Kreativitas Media</td>
+                    <td>Media kreatif (poster/video/infografis/slide) menarik, terbaca jelas, proporsional, dan mendukung pemahaman audiens.</td>
+                  </tr>
+                  <tr>
+                    <td><strong style="color:#374151;">Psikomotorik</strong></td>
+                    <td><strong>PS-2</strong></td>
+                    <td>Kualitas Presentasi</td>
+                    <td>Penyampaian komunikatif, artikulasi jelas, kontak mata baik, dan tidak sekadar membaca teks naskah.</td>
+                  </tr>
+                  <tr>
+                    <td><strong style="color:#374151;">Psikomotorik</strong></td>
+                    <td><strong>PS-3</strong></td>
+                    <td>Manajemen Tanya Jawab</td>
+                    <td>Mampu mengelola pertanyaan/tanggapan audiens dengan tenang, terstruktur, dan menutup dengan kesimpulan yang mengena.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    SIM-IoT PIDNAS PC IMM Bojonegoro 2026 &bull; Terintegrasi Real-Time dengan Google Spreadsheet
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyrsCPU3Xl3w8Z69Uw2uRBE2AMvHw4uPGKAV3b0gqxFr63yUsOmGp5RiRvQINU1SXpW/exec";
+
+    const HAFALAN_ITEMS = [
+      "Al-Baqarah 148", "Ali Imran 104", "Ali Imran 110",
+      "An-Nisa' 9", "Al-Ahzab 21", "Al-'Alaq 1-5", "Hadis Arbain No. 2",
+      "Iftitah", "Ruku'", "I'tidal", "Sujud", "Duduk 2 Sujud", "Tasyahud Akhir"
+    ];
+
+    const AYAT_HADIS_DATA = [
+      {
+        type: "ayat", title: "1. QS. Al-Baqarah: 148", tema: "Fastabiqul Khairat",
+        arab: `وَلِكُ<span class="tw-idgham-bi">لٍّ وِ</span>جْهَةُ<span class="tw-idzhar">نْ هُ</span>وَ مُوَلِّيْ<span class="tw-mad">هَا</span> ۖ فَاسْتَبِقُوا الْخَيْ<span class="tw-mad">رَا</span>تِ ۚ أَيْنَ <span class="tw-mad">مَا</span> تَكُ<span class="tw-mad">وْنُوْا</span> يَأْتِ بِكُمُ اللَّهُ جَمِ<span class="tw-mad">يْعًا</span> ۚ إِنَّ اللَّهَ عَلَىٰ كُلِّ شَ<span class="tw-ikhfa">يْءٍ قَ</span>دِ<span class="tw-mad">يْرٌ</span>`,
+        terjemah: "Dan bagi tiap-tiap umat ada kiblatnya (sendiri) yang ia menghadap kepadanya. Maka berlomba-lombalah kamu (dalam berbuat) kebaikan. Di mana saja kamu berada, pasti Allah akan mengumpulkan kamu sekalian (pada hari kiamat). Sesungguhnya Allah Maha Kuasa atas segala sesuatu.",
+        konteks: "Ayat ini menegaskan etos <em>Fastabiqul Khairat</em> dalam perkaderan IMM."
+      },
+      {
+        type: "ayat", title: "2. QS. Ali 'Imran: 104", tema: "Gerakan Organisasi",
+        arab: `وَلْتَكُ<span class="tw-idgham-bi">نْ مِ</span><span class="tw-ikhfa">نْكُ</span><span class="tw-idzhar-sy">مْ أُ</span>مَّ<span class="tw-idgham-bi">ةٌ يَ</span><span class="tw-qalqalah">دْ</span>عُ<span class="tw-mad">وْنَ</span> إِلَى الْخَيْرِ وَيَأْمُرُ<span class="tw-mad">وْنَ</span> بِالْمَعْرُ<span class="tw-mad">وْفِ</span> وَيَنْهَ<span class="tw-mad">وْنَ</span> عَنِ الْمُ<span class="tw-ikhfa">نْكَ</span>رِ ۚ وَأُ<span class="tw-mad">وْلَٰئِ</span>كَ هُمُ الْمُفْلِحُ<span class="tw-mad">وْنَ</span>`,
+        terjemah: "Dan hendaklah ada di antara kamu segolongan umat yang menyeru kepada kebajikan, menyuruh kepada yang ma'ruf dan mencegah dari yang munkar; merekalah orang-orang yang beruntung.",
+        konteks: "Landasan struktural lahirnya IMM sebagai gerakan dakwah kolektif."
+      },
+      {
+        type: "ayat", title: "3. QS. Ali 'Imran: 110", tema: "Identitas Profetik",
+        arab: `كُ<span class="tw-ikhfa">نْتُ</span><span class="tw-idzhar-sy">مْ خَ</span>يْرَ أُمَّ<span class="tw-idzhar">ةٍ أُ</span>خْرِجَتْ لِلنَّاسِ تَأْمُرُ<span class="tw-mad">وْنَ</span> بِالْمَعْرُ<span class="tw-mad">وْفِ</span> وَتَنْهَ<span class="tw-mad">وْنَ</span> عَنِ الْمُ<span class="tw-ikhfa">نْكَ</span>رِ وَتُؤْمِنُ<span class="tw-mad">وْنَ</span> بِاللَّهِ ۗ وَلَوْ <span class="tw-mad">آمَ</span>نَ أَهْلُ الْكِتَ<span class="tw-mad">ابِ</span> لَ<span class="tw-mad">كَا</span>نَ خَيْ<span class="tw-idgham-bila">رًا لَ</span>هُ<span class="tw-idzhar-sy">مْ ۚ مِ</span>نْهُمُ الْمُؤْمِنُ<span class="tw-mad">وْنَ</span> وَأَكْثَرُهُمُ الْفَ<span class="tw-mad">اسِ</span>قُ<span class="tw-mad">وْنَ</span>`,
+        terjemah: "Kamu adalah umat yang terbaik yang dilahirkan untuk manusia, menyuruh kepada yang ma'ruf, dan mencegah dari yang munkar, dan beriman kepada Allah. Sekiranya Ahli Kitab beriman, tentulah itu lebih baik bagi mereka; di antara mereka ada yang beriman, dan kebanyakan mereka adalah orang-orang yang fasik.",
+        konteks: "Merumuskan tiga pilar profetik IMM: humanisasi, liberasi, dan transendensi."
+      },
+      {
+        type: "ayat", title: "4. QS. An-Nisa': 9", tema: "Kaderisasi",
+        arab: `وَلْيَخْشَ الَّذِ<span class="tw-mad">يْنَ</span> لَوْ تَرَكُ<span class="tw-mad">وْا</span> مِ<span class="tw-idzhar">نْ خَ</span>لْفِهِ<span class="tw-idzhar-sy">مْ ذُ</span>رِّيَّ<span class="tw-ikhfa">ةً ضِ</span><span class="tw-mad">عَا</span><span class="tw-idzhar">فًا خَا</span>فُ<span class="tw-mad">وْا</span> عَلَيْهِ<span class="tw-idzhar-sy">مْ فَ</span>لْيَتَّقُوا اللَّهَ وَلْيَقُ<span class="tw-mad">وْلُ</span>وْا قَوْ<span class="tw-ikhfa">لًا سَ</span>دِ<span class="tw-mad">يْدًا</span>`,
+        terjemah: "Dan hendaklah takut kepada Allah orang-orang yang seandainya meninggalkan di belakang mereka anak-anak yang lemah, yang mereka khawatir terhadap (kesejahteraan) mereka. Oleh sebab itu hendaklah mereka bertakwa kepada Allah dan hendaklah mereka mengucapkan perkataan yang benar.",
+        konteks: "Fondasi kesadaran regenerasi agar tidak mewariskan generasi yang lemah."
+      },
+      {
+        type: "ayat", title: "5. QS. Al-Ahzab: 21", tema: "Keteladanan",
+        arab: `لَ<span class="tw-qalqalah">قَدْ</span> <span class="tw-mad">كَا</span>نَ لَكُ<span class="tw-idzhar-sy">مْ فِ</span><span class="tw-mad">يْ</span> رَسُ<span class="tw-mad">وْلِ</span> اللَّهِ أُسْوَةُ<span class="tw-idzhar">نْ حَ</span>سَنَ<span class="tw-idgham-bila">ةٌ لِ</span>مَ<span class="tw-ikhfa">نْ كَ</span><span class="tw-mad">ا</span>نَ يَرْجُوا اللَّهَ وَالْيَوْمَ الْ<span class="tw-mad">آخِ</span>رَ وَذَكَرَ اللَّهَ كَثِ<span class="tw-mad">يْرًا</span>`,
+        terjemah: "Sesungguhnya telah ada pada (diri) Rasulullah itu suri teladan yang baik bagimu (yaitu) bagi orang yang mengharap (rahmat) Allah dan (kedatangan) hari kiamat dan dia banyak menyebut Allah.",
+        konteks: "Keteladanan sikap (uswah hasanah) sebagai metode pendidikan paling kuat."
+      },
+      {
+        type: "ayat", title: "6. QS. Al-'Alaq: 1–5", tema: "Keilmuan & Literasi",
+        arab: `ا<span class="tw-qalqalah">قْ</span>رَأْ بِاسْمِ رَبِّكَ الَّ<span class="tw-mad">ذِيْ</span> خَلَ<span class="tw-qalqalah">قَ</span> ۝١ خَلَ<span class="tw-qalqalah">قَ</span> الْإِ<span class="tw-ikhfa">نْسَ</span><span class="tw-mad">ا</span>نَ مِ<span class="tw-idzhar">نْ عَ</span>لَ<span class="tw-qalqalah">قٍ</span> ۝٢ ا<span class="tw-qalqalah">قْ</span>رَأْ وَرَبُّكَ الْأَكْرَمُ ۝٣ الَّ<span class="tw-mad">ذِيْ</span> عَلَّمَ بِالْقَلَمِ ۝٤ عَلَّمَ الْإِ<span class="tw-ikhfa">نْسَ</span><span class="tw-mad">ا</span>نَ <span class="tw-mad">مَا</span> لَ<span class="tw-idzhar-sy">مْ يَ</span>عْلَمْ ۝٥`,
+        terjemah: "(1) Bacalah dengan (menyebut) nama Tuhanmu Yang menciptakan, (2) Dia telah menciptakan manusia dari segumpal darah. (3) Bacalah, dan Tuhanmulah Yang Maha Pemurah, (4) Yang mengajar (manusia) dengan perantaraan kalam, (5) Dia mengajar kepada manusia apa yang tidak diketahuinya.",
+        konteks: "Membentuk tradisi intelektual profetik yang bertumpu pada kesadaran ketuhanan."
+      },
+      {
+        type: "hadis", title: "7. Hadis Arbain Nawawi No. 2 (Hadis Jibril)", tema: "Islam, Iman & Ihsan",
+        arab: `عَنْ عُمَرَ رَضِيَ اللَّهُ عَنْهُ أَيْضًا قَالَ: بَيْنَمَا نَحْنُ عِنْدَ رَسُولِ اللَّهِ ﷺ ذَاتَ يَوْمٍ إِذْ طَلَعَ عَلَيْنَا رَجُلٌ شَدِيدُ بَيَاضِ الثِّيَابِ شَدِيدُ سَوَادِ الشَّعَرِ، لَا يُرَى عَلَيْهِ أَثَرُ السَّفَرِ وَلَا يَعْرِفُهُ مِنَّا أَحَدٌ، حَتَّىٰ جَلَسَ إِلَى النَّبِيِّ ﷺ فَأَسْنَدَ رُكْبَتَيْهِ إِلَىٰ رُكْبَتَيْهِ، وَوَضَعَ كَفَّيْهِ عَلَىٰ فَخِذَيْهِ، وَقَالَ: يَا مُحَمَّدُ، أَخْبِرْنِي عَنِ الْإِسْلَامِ. فَقَالَ رَسُولُ اللَّهِ ﷺ: «الْإِسْلَامُ أَنْ تَشْهَدَ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللَّهِ، وَتُقِيمَ الصَّلَاةَ، وَتُؤْتِيَ الزَّكَاةَ، وَتَصُومَ رَمَضَانَ، وَتَحُجَّ الْبَيْتَ إِنِ اسْتَطَعْتَ إِلَيْهِ سَبِيلًا». قَالَ: صَدَقْتَ. فَعَجِبْنَا لَهُ يَسْأَلُهُ وَيُصَدِّقُهُ! قَالَ: فَأَخْبِرْنِي عَنِ الْإِيمَانِ. قَالَ: «أَنْ تُؤْمِنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ وَالْيَوْمِ الْآخِرِ، وَتُؤْمِنَ بِالْقَدَرِ خَيْرِهِ وَشَرِّهِ». قَالَ: صَدَقْتَ. قَالَ: فَأَخْبِرْنِي عَنِ الْإِحْسَانِ. قَالَ: «أَنْ تَعْبُدَ اللَّهَ كَأَنَّكَ تَرَاهُ، فَإِنْ لَمْ تَكُنْ تَرَاهُ فَإِنَّهُ يَرَاكَ». قَالَ: فَأَخْبِرْنِي عَنِ السَّاعَةِ. قَالَ: «مَا الْمَسْئُولُ عَنْهَا بِأَعْلَمَ مِنَ السَّائِلِ». قَالَ: فَأَخْبِرْنِي عَنْ أَمَارَاتِهَا. قَالَ: «أَنْ تَلِدَ الْأَمَةُ رَبَّتَهَا، وَأَنْ تَرَى الْحُفَاةَ الْعُرَاةَ الْعَالَةَ رِعَاءَ الشَّاءِ يَتَطَاوَلُونَ فِي الْبُنْيَانِ». ثُمَّ انْطَلَقَ فَلَبِثْتُ مَلِيًّا، ثُمَّ قَالَ: «يَا عُمَرُ، أَتَدْرِي مَنِ السَّائِلُ؟» قُلْتُ: اللَّهُ وَرَسُولُهُ أَعْلَمُ. قَالَ: «فَإِنَّهُ جِبْرِيلُ أَتَاكُمْ يُعَلِّمُكُمْ دِينَكُمْ». (رَوَاهُ مُسْلِمٌ)`,
+        terjemah: "Dari Umar radhiyallahu 'anhu pula, ia berkata: Suatu hari ketika kami duduk di sisi Rasulullah ﷺ, tiba-tiba datanglah kepada kami seorang laki-laki yang sangat putih pakaiannya dan sangat hitam rambutnya, tidak terlihat padanya tanda-tanda bekas perjalanan, dan tidak seorang pun dari kami yang mengenalnya. Hingga ia duduk di hadapan Nabi ﷺ lalu menyandarkan kedua lututnya kepada kedua lutut beliau dan meletakkan kedua telapak tangannya di atas kedua pahanya, kemudian berkata: \"Wahai Muhammad, kabarkan kepadaku tentang Islam.\" Rasulullah ﷺ bersabda: \"Islam adalah engkau bersaksi bahwa tiada tuhan yang berhak disembah selain Allah dan sesungguhnya Muhammad adalah utusan Allah, engkau mendirikan shalat, menunaikan zakat, berpuasa Ramadhan, dan menunaikan haji ke Baitullah jika engkau mampu menempuh perjalanannya.\" Ia berkata: \"Engkau benar.\" Maka kami heran kepadanya, ia yang bertanya lalu ia pula yang membenarkannya. Ia berkata lagi: \"Kabarkan kepadaku tentang Iman.\" Beliau bersabda: \"Engkau beriman kepada Allah, para malaikat-Nya, kitab-kitab-Nya, rasul-rasul-Nya, hari akhir, dan engkau beriman kepada takdir yang baik maupun yang buruk.\" Ia berkata: \"Engkau benar.\" Ia berkata lagi: \"Kabarkan kepadaku tentang Ihsan.\" Beliau bersabda: \"Engkau menyembah Allah seakan-akan engkau melihat-Nya, dan jika engkau tidak melihat-Nya, maka sesungguhnya Dia melihatmu.\" Ia berkata lagi: \"Kabarkan kepadaku tentang hari kiamat.\" Beliau bersabda: \"Yang ditanya tentangnya tidak lebih tahu daripada yang bertanya.\" Ia berkata lagi: \"Kalau begitu, kabarkan kepadaku tentang tanda-tandanya.\" Beliau bersabda: \"Apabila seorang budak perempuan melahirkan tuannya, dan apabila engkau melihat orang-orang yang tidak beralas kaki, telanjang, miskin, dan penggembala kambing berlomba-lomba meninggikan bangunan.\" Kemudian orang itu pergi, lalu aku terdiam beberapa saat. Kemudian beliau bersabda: \"Wahai Umar, tahukah engkau siapa yang bertanya itu?\" Aku menjawab: \"Allah dan Rasul-Nya lebih mengetahui.\" Beliau bersabda: \"Sesungguhnya ia adalah Jibril yang datang kepada kalian untuk mengajarkan agama kalian.\" (HR. Muslim)",
+        konteks: "Merangkum kurikulum utuh pembinaan kader: Islam (aspek syariat & amal), Iman (aspek akidah & keyakinan), dan Ihsan (aspek akhlak & penghayatan kehadiran Allah)."
+      }
+    ];
+
+    const HPT_DATA = [
+      {
+        title: "1. Doa Iftitah",
+        arab: "اللَّهُمَّ بَاعِدْ بَيْنِي وَبَيْنَ خَطَايَايَ كَمَا بَاعَدْتَ بَيْنَ الْمَشْرِقِ وَالْمَغْرِبِ، اللَّهُمَّ نَقِّنِي مِنَ الْخَطَايَا كَمَا يُنَقَّى الثَّوْبُ الْأَبْيَضُ مِنَ الدَّنَسِ، اللَّهُمَّ اغْسِلْ خَطَايَايَ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ",
+        translit: "Allaahumma baa'id bainii wa baina khathaayaaya kamaa baa'adta bainal masyriqi wal maghrib. Allaahumma naqqinii minal khathaayaa kamaa yunaqqats-tsaubul abyadhu minad-danas. Allaahummaghsil khathaayaaya bil-maa-i wats-tsalji wal-barad.",
+        trans: "Ya Allah, jauhkanlah antara aku dan kesalahan-kesalahanku sebagaimana Engkau menjauhkan antara timur dan barat. Ya Allah, bersihkanlah aku dari kesalahan-kesalahanku sebagaimana bersihnya kain putih dari kotoran. Ya Allah, basuhlah aku dari kesalahan-kesalahanku dengan air, salju, dan embun."
+      },
+      {
+        title: "2. Bacaan Ruku'",
+        arab: "سُبْحَانَكَ اللَّهُمَّ رَبَّنَا وَبِحَمْدِكَ اللَّهُمَّ اغْفِرْ لِي",
+        translit: "Subhaanakallaahumma rabbanaa wa bihamdikallaahummaghfirlii.",
+        trans: "Maha Suci Engkau ya Allah, Tuhan kami, dan dengan memuji-Mu ya Allah ampunilah aku."
+      },
+      {
+        title: "3. Bacaan I'tidal",
+        arab: "سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ، رَبَّنَا وَلَكَ الْحَمْدُ حَمْدًا كَثِيرًا طَيِّبًا مُبَارَكًا فِيهِ",
+        translit: "Sami'allaahu liman hamidah. Rabbanaa wa lakal hamdu hamdan katsiiran thayyiban mubaarakan fiih.",
+        trans: "Allah mendengar orang yang memuji-Nya. Ya Tuhan kami, hanya bagi-Mu segala puji, pujian yang banyak, baik, dan penuh berkah di dalamnya."
+      },
+      {
+        title: "4. Bacaan Sujud",
+        arab: "سُبْحَانَكَ اللَّهُمَّ رَبَّنَا وَبِحَمْدِكَ اللَّهُمَّ اغْفِرْ لِي",
+        translit: "Subhaanakallaahumma rabbanaa wa bihamdikallaahummaghfirlii.",
+        trans: "Maha Suci Engkau ya Allah, Tuhan kami, dan dengan memuji-Mu ya Allah ampunilah aku."
+      },
+      {
+        title: "5. Duduk di Antara Dua Sujud",
+        arab: "اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَاجْبُرْنِي وَاهْدِنِي وَارْزُقْنِي",
+        translit: "Allaahummaghfirlii warhamnii wajburnii wahdinii warzuqnii.",
+        trans: "Ya Allah, ampunilah aku, rahmatilah aku, cukupilah aku, berilah aku petunjuk, dan berilah aku rezeki."
+      },
+      {
+        title: "6. Tasyahud Akhir (Termasuk Shalawat & Doa Terhindar dari Fitnah Dajjal)",
+        arab: "التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَىٰ عِبَادِ اللَّهِ الصَّالِحِينَ. أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ. اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ، وَبَارِكْ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ جَهَنَّمَ، وَمِنْ عَذَابِ الْقَبْرِ، وَمِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ، وَمِنْ شَرِّ فِتْنَةِ الْمَسِيحِ الدَّجَّالِ",
+        translit: "At-tahiyyaatu lillaahi wash-shalawaatu wath-thayyibaat. As-salaamu 'alaika ayyuhan-nabiyyu wa rahmatullaahi wa barakaatuh. As-salaamu 'alainaa wa 'alaa 'ibaadillaahish-shaalihiin. Asyhadu allaa ilaaha illallaah, wa asyhadu anna Muhammadan 'abduhuu wa rasuuluh. Allaahumma shalli 'alaa Muhammad wa 'alaa aali Muhammad, kamaa shallaita 'alaa Ibraahiim wa 'alaa aali Ibraahiim. Wa baarik 'alaa Muhammad wa 'alaa aali Muhammad, kamaa baarakta 'alaa Ibraahiim wa 'alaa aali Ibraahiim, innaka hamiidum-majiid. Allaahumma innii a'uudzu bika min 'adzaabi jahannam, wa min 'adzaabil qabri, wa min fitnatil mahyaa wal mamaat, wa min syarri fitnatil masiihid-dajjaal.",
+        trans: "Segala kehormatan, kebahagiaan, dan kebagusan adalah kepunyaan Allah. Semoga keselamatan terlimpah kepadamu, wahai Nabi, beserta rahmat dan keberkahan Allah. Semoga keselamatan terlimpah kepada kami dan kepada hamba-hamba Allah yang saleh. Aku bersaksi bahwa tiada tuhan selain Allah, dan aku bersaksi bahwa Muhammad adalah hamba dan utusan-Nya. Ya Allah, limpahkanlah rahmat kepada Muhammad dan keluarga Muhammad sebagaimana Engkau telah melimpahkan rahmat kepada Ibrahim dan keluarga Ibrahim. Dan limpahkanlah berkah kepada Muhammad dan keluarga Muhammad sebagaimana Engkau telah melimpahkan berkah kepada Ibrahim dan keluarga Ibrahim. Sesungguhnya Engkau Maha Terpuji lagi Maha Mulia. Ya Allah, sesungguhnya aku berlindung kepada-Mu dari siksa neraka Jahanam, dari siksa kubur, dari fitnah kehidupan dan kematian, serta dari kejahatan fitnah Al-Masih Dajjal."
+      }
+    ];
+
+    // State Default (35 Peserta P-01..P-35 — persis struktur kode unggahan)
+    function createDefaultState() {
+      const participants = [];
+      for (let i = 1; i <= 35; i++) {
+        const id = "P-" + String(i).padStart(2, "0");
+        const isInt = i <= 20;
+        const nama = isInt ? "Peserta Internal " + String(i).padStart(2, "0") : "Peserta Eksternal " + String(i - 20).padStart(2, "0");
+        const asal = isInt ? "Internal Bojonegoro" : "Eksternal";
+        const grp = "Kelompok " + (((i - 1) % 6) + 1);
+        participants.push({
+          id, nama, asal, kelompok: grp,
+          sessions: ["Hadir", "Hadir", "Hadir", "Hadir", "Hadir", "Hadir"],
+          hafalan: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3],
+          catatan: ""
+        });
+      }
+      return {
+        participants,
+        games1: {
+          "Kelompok 1": [80, 60, 70, 10], "Kelompok 2": [70, 80, 50, 15],
+          "Kelompok 3": [90, 50, 60, 10], "Kelompok 4": [60, 70, 80, 20],
+          "Kelompok 5": [50, 60, 50, 10], "Kelompok 6": [80, 70, 70, 15]
+        },
+        games2: {
+          "Kelompok 1": [85, 80, 15], "Kelompok 2": [75, 85, 10],
+          "Kelompok 3": [90, 75, 20], "Kelompok 4": [80, 90, 15],
+          "Kelompok 5": [70, 75, 10], "Kelompok 6": [95, 85, 20]
+        },
+        tadabur: {
+          "Kelompok 1": { af: [4,4,3,4], kg: [4,3,4,3], ps: [4,4,3] },
+          "Kelompok 2": { af: [3,4,4,3], kg: [3,4,3,4], ps: [3,3,4] },
+          "Kelompok 3": { af: [4,3,4,4], kg: [4,4,4,3], ps: [4,3,4] },
+          "Kelompok 4": { af: [3,3,3,4], kg: [3,3,4,3], ps: [3,4,3] },
+          "Kelompok 5": { af: [4,4,4,3], kg: [3,4,3,3], ps: [4,4,4] },
+          "Kelompok 6": { af: [4,4,3,4], kg: [4,4,4,4], ps: [4,4,3] }
+        }
+      };
+    }
+
+    let appState = createDefaultState();
+    try {
+      const saved = localStorage.getItem("iot_pidnas_2026_state");
+      if (saved) appState = JSON.parse(saved);
+    } catch (e) {}
+
+    function saveLocal() {
+      try { localStorage.setItem("iot_pidnas_2026_state", JSON.stringify(appState)); } catch (e) {}
+    }
+
+    function showToast(msg, type = "success") {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.className = "toast show " + type;
+      setTimeout(() => { t.className = "toast"; }, 3000);
+    }
+
+    function setSyncStatus(mode, text) {
+      document.getElementById("syncDot").className = "dot " + mode;
+      document.getElementById("syncText").textContent = text;
+    }
+
+    // Perhitungan Nilai Total Sesuai Excel Dashboard_Rekap
+    function calcParticipantTotal(p) {
+      const hadirCount = p.sessions.filter(s => s === "Hadir").length;
+      const absScore = (hadirCount / 6) * 100;
+      const validHaf = p.hafalan.map(Number).filter(n => !isNaN(n) && n > 0);
+      const hafAvg = validHaf.length ? validHaf.reduce((a,b) => a+b, 0) / validHaf.length : 0;
+      const hafScore = hafAvg * 25;
+
+      const g1Arr = appState.games1[p.kelompok] || [0,0,0,0];
+      const g1Total = g1Arr.reduce((a,b) => a + (Number(b)||0), 0);
+      const g1Norm = Math.min(100, g1Total / 3.2);
+
+      const g2Arr = appState.games2[p.kelompok] || [0,0,0];
+      const g2Total = g2Arr.reduce((a,b) => a + (Number(b)||0), 0);
+      const g2Norm = Math.min(100, g2Total / 2.3);
+
+      const tad = appState.tadabur[p.kelompok] || { af:[0,0,0,0], kg:[0,0,0,0], ps:[0,0,0] };
+      const afAvg = tad.af.reduce((a,b)=>a+Number(b||0),0) / 4;
+      const kgAvg = tad.kg.reduce((a,b)=>a+Number(b||0),0) / 4;
+      const psAvg = tad.ps.reduce((a,b)=>a+Number(b||0),0) / 3;
+      const tadScore = ((afAvg + kgAvg + psAvg) / 3) * 25;
+
+      const total = absScore*0.2 + hafScore*0.3 + g1Norm*0.125 + g2Norm*0.125 + tadScore*0.25;
+      const pred = total >= 85 ? "A" : (total >= 75 ? "B" : "C");
+      return { total, pred, absPct: (hadirCount / 6) * 100 };
+    }
+
+    // Chart.js Progres Hafalan
+    let hafalanChart = null;
+    function updateChart() {
+      const dist = [0, 0, 0, 0, 0, 0, 0, 0];
+      appState.participants.forEach(p => {
+        const done = p.hafalan.slice(0, 7).filter(v => Number(v) >= 1).length;
+        dist[Math.min(7, done)]++;
+      });
+      const ctx = document.getElementById("hafalanChart").getContext("2d");
+      const labels = ["0 Setoran", "1 Setoran", "2 Setoran", "3 Setoran", "4 Setoran", "5 Setoran", "6 Setoran", "7 (Tuntas)"];
+      if (hafalanChart) {
+        hafalanChart.data.datasets[0].data = dist;
+        hafalanChart.update();
+        return;
+      }
+      hafalanChart = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [{
+            label: "Jumlah Peserta",
+            data: dist,
+            backgroundColor: ["#94A3B8", "#CBD5E1", "#FBBF24", "#F59E0B", "#60A5FA", "#3B82F6", "#1E3A5F", "#16A34A"],
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+        }
+      });
+    }
+
+    // Fetch GET dari Google Apps Script (exact logic dari kode unggahan)
+    async function loadDataFromSheet() {
+      setSyncStatus("loading", "Menyinkronkan...");
+      try {
+        const res = await fetch(SCRIPT_URL + "?action=all");
+        const json = await res.json();
+        if (json.status === "ok" && json.data) {
+          const d = json.data;
+          if (Array.isArray(d.absensi)) {
+            d.absensi.forEach(row => {
+              const p = appState.participants.find(x => x.id === row[0]);
+              if (p) {
+                p.nama = row[1] || p.nama;
+                p.asal = row[2] || p.asal;
+                p.kelompok = row[3] || p.kelompok;
+                p.sessions = row.slice(4, 10).map(s => s || "Hadir");
+              }
+            });
+          }
+          if (Array.isArray(d.hafalan)) {
+            d.hafalan.forEach(row => {
+              const p = appState.participants.find(x => x.id === row[0]);
+              if (p) p.hafalan = row.slice(4, 17).map(v => v === "" ? 0 : Number(v));
+            });
+          }
+          if (Array.isArray(d.dashboard)) {
+            d.dashboard.forEach(row => {
+              const p = appState.participants.find(x => x.id === row[0]);
+              if (p) p.catatan = row[6] || "";
+            });
+          }
+          if (Array.isArray(d.games1)) {
+            d.games1.forEach(row => {
+              if (row[0]) appState.games1[row[0]] = [Number(row[2])||0, Number(row[3])||0, Number(row[4])||0, Number(row[5])||0];
+            });
+          }
+          if (Array.isArray(d.games2)) {
+            d.games2.forEach(row => {
+              if (row[0]) appState.games2[row[0]] = [Number(row[2])||0, Number(row[3])||0, Number(row[4])||0];
+            });
+          }
+          if (Array.isArray(d.tadabur)) {
+            d.tadabur.forEach(row => {
+              if (row[0]) {
+                appState.tadabur[row[0]] = {
+                  af: [Number(row[2])||3, Number(row[3])||3, Number(row[4])||3, Number(row[5])||3],
+                  kg: [Number(row[7])||3, Number(row[8])||3, Number(row[9])||3, Number(row[10])||3],
+                  ps: [Number(row[12])||3, Number(row[13])||3, Number(row[14])||3]
+                };
+              }
+            });
+          }
+          saveLocal();
+          renderAll();
+          document.getElementById("lastUpdated").textContent = "Terakhir diperbarui: " + new Date().toLocaleTimeString("id-ID");
+          setSyncStatus("online", "Tersinkron Online");
+          showToast("Data berhasil disinkronkan dari Google Sheets!");
+          return;
+        }
+        throw new Error("Format respons tidak sesuai");
+      } catch (err) {
+        setSyncStatus("offline", "Mode Lokal / Offline");
+        renderAll();
+        showToast("Gagal terhubung ke Sheets — menggunakan data lokal.", "error");
+      }
+    }
+
+    // POST ke Google Apps Script (exact payload dari kode unggahan)
+    async function sendToSheet(payload, successMsg) {
+      setSyncStatus("loading", "Menyimpan...");
+      saveLocal();
+      renderAll();
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (json.status === "ok") {
+          setSyncStatus("online", "Tersinkron Online");
+          showToast(successMsg || json.message);
+        } else {
+          throw new Error(json.message || "Gagal menyimpan");
+        }
+      } catch (err) {
+        setSyncStatus("offline", "Tersimpan Lokal");
+        showToast("Tersimpan di browser (offline/gagal ke Sheets).", "error");
+      }
+    }
+
+    // Render Rekap & KPI
+    function renderRekap() {
+      const q = document.getElementById("filterSearch").value.toLowerCase();
+      const fk = document.getElementById("filterKelompok").value;
+      const fp = document.getElementById("filterPredikat").value;
+
+      let sum = 0, cA = 0, cB = 0, cC = 0;
+      const computed = appState.participants.map(p => {
+        const r = calcParticipantTotal(p);
+        sum += r.total;
+        if (r.pred === "A") cA++; else if (r.pred === "B") cB++; else cC++;
+        return { p, ...r };
+      });
+
+      document.getElementById("kpiTotal").textContent = computed.length;
+      document.getElementById("kpiAvg").textContent = (computed.length ? sum / computed.length : 0).toFixed(2);
+      document.getElementById("kpiA").textContent = cA;
+      document.getElementById("kpiB").textContent = cB;
+      document.getElementById("kpiC").textContent = cC;
+
+      const filtered = computed.filter(x => {
+        const matchQ = !q || x.p.nama.toLowerCase().includes(q) || x.p.id.toLowerCase().includes(q);
+        const matchK = !fk || x.p.kelompok === fk;
+        const matchP = !fp || x.pred === fp;
+        return matchQ && matchK && matchP;
+      });
+
+      document.getElementById("rekapTableBody").innerHTML = filtered.map(x => `
+        <tr>
+          <td><strong>${x.p.id}</strong></td>
+          <td>${x.p.nama}</td>
+          <td>${x.p.asal}</td>
+          <td>${x.p.kelompok}</td>
+          <td class="text-center"><strong>${x.total.toFixed(2)}</strong></td>
+          <td class="text-center"><span class="badge badge-${x.pred}">${x.pred}</span></td>
+          <td>
+            <div style="display:flex; gap:6px; min-width:210px;">
+              <input type="text" class="cat-input" data-id="${x.p.id}" value="${(x.p.catatan || "").replace(/"/g, "&quot;")}" placeholder="Tambah catatan..." style="flex:1; padding:5px 8px;" />
+              <button class="btn btn-navy btn-sm btn-save-cat" data-id="${x.p.id}">Simpan</button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    // Render Absensi Table
+    function renderAbsensi() {
+      const q = document.getElementById("filterAbsSearch").value.toLowerCase();
+      const list = appState.participants.filter(p => !q || p.nama.toLowerCase().includes(q) || p.id.toLowerCase().includes(q));
+      document.getElementById("absTableBody").innerHTML = list.map(p => {
+        const pct = Math.round((p.sessions.filter(s => s === "Hadir").length / 6) * 100);
+        const selects = p.sessions.map((s, idx) => `
+          <td>
+            <select class="abs-sel" data-id="${p.id}" data-idx="${idx}" style="padding:4px 6px; font-size:0.75rem;">
+              <option value="Hadir" ${s==="Hadir"?"selected":""}>Hadir</option>
+              <option value="Izin" ${s==="Izin"?"selected":""}>Izin</option>
+              <option value="Sakit" ${s==="Sakit"?"selected":""}>Sakit</option>
+              <option value="Alpa" ${s==="Alpa"?"selected":""}>Alpa</option>
+            </select>
+          </td>
+        `).join("");
+        return `
+          <tr>
+            <td><strong>${p.id}</strong></td>
+            <td>${p.nama}</td>
+            <td>${p.kelompok.replace("Kelompok ", "K")}</td>
+            ${selects}
+            <td class="text-center"><strong>${pct}%</strong></td>
+            <td class="text-center"><button class="btn btn-maroon btn-sm btn-save-abs" data-id="${p.id}">Simpan</button></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // Render Input Hafalan (1-4 Buttons)
+    function renderHafalanSelect() {
+      const sel = document.getElementById("hafParticipantSelect");
+      const current = sel.value || appState.participants[0].id;
+      sel.innerHTML = appState.participants.map(p => `<option value="${p.id}">${p.id} — ${p.nama} (${p.kelompok})</option>`).join("");
+      sel.value = current;
+      renderHafalanScores();
+    }
+
+    function renderHafalanScores() {
+      const pid = document.getElementById("hafParticipantSelect").value;
+      const p = appState.participants.find(x => x.id === pid);
+      if (!p) return;
+      document.getElementById("hafScoresContainer").innerHTML = HAFALAN_ITEMS.map((item, idx) => {
+        const cat = idx < 6 ? "Ayat Perkaderan" : (idx === 6 ? "Hadis Arbain No. 2" : "Bacaan Salat HPT");
+        const val = Number(p.hafalan[idx]) || 0;
+        const btns = [1, 2, 3, 4].map(n => `<button class="score-btn ${val===n?'active':''}" data-idx="${idx}" data-val="${n}">${n}</button>`).join("");
+        return `
+          <div class="score-row">
+            <div><span class="score-label">${idx+1}. ${item}</span><span class="score-cat">${cat}</span></div>
+            <div class="score-btns">${btns}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Render Games Form
+    function renderGroupForm() {
+      const grp = document.getElementById("grpSelect").value;
+      const g1 = appState.games1[grp] || [0,0,0,0];
+      document.getElementById("g1_r1").value = g1[0];
+      document.getElementById("g1_r2").value = g1[1];
+      document.getElementById("g1_r3").value = g1[2];
+      document.getElementById("g1_bn").value = g1[3];
+
+      const g2 = appState.games2[grp] || [0,0,0];
+      document.getElementById("g2_m").value = g2[0];
+      document.getElementById("g2_n").value = g2[1];
+      document.getElementById("g2_bn").value = g2[2];
+    }
+
+    // Render Tadabur Form
+    function renderTadaburForm() {
+      const sel = document.getElementById("tadGrpSelect");
+      if (!sel) return;
+      const grp = sel.value;
+      const tad = appState.tadabur[grp] || { af:[3,3,3,3], kg:[3,3,3,3], ps:[3,3,3] };
+      ["tad_af1","tad_af2","tad_af3","tad_af4"].forEach((id,i)=>document.getElementById(id).value=tad.af[i]);
+      ["tad_kg1","tad_kg2","tad_kg3","tad_kg4"].forEach((id,i)=>document.getElementById(id).value=tad.kg[i]);
+      ["tad_ps1","tad_ps2","tad_ps3"].forEach((id,i)=>document.getElementById(id).value=tad.ps[i]);
+    }
+
+    function renderAyatHadis() {
+      document.getElementById("ayatHadisContainer").innerHTML = AYAT_HADIS_DATA.map((item, idx) => `
+        <div class="ayat-card ${item.type === 'hadis' ? 'hadis' : ''}">
+          <div class="ayat-head">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <h3>${item.title}</h3>
+              <span class="tag-tema">${item.tema}</span>
+            </div>
+            <button class="dalil-toggle-btn" data-idx="${idx}">Tampilkan Dalil</button>
+          </div>
+          <div class="dalil-body" id="dalil-body-${idx}">
+            <div class="arabic-box tajwid-area">${item.arab}</div>
+            <div class="terjemah-box"><strong>Terjemahan:</strong> ${item.terjemah}</div>
+            <div class="konteks-box"><strong>Kandungan:</strong> ${item.konteks}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderHPT() {
+      document.getElementById("hptContainer").innerHTML = HPT_DATA.map(item => `
+        <div class="ayat-card hpt">
+          <div class="ayat-head"><h3>${item.title}</h3><span class="tag-tema">HPT Muhammadiyah</span></div>
+          <div class="arabic-box">${item.arab}</div>
+          <p style="font-style:italic; font-size:0.86rem; color:var(--navy); margin-bottom:8px;">${item.translit}</p>
+          <div class="terjemah-box"><strong>Terjemahan:</strong> ${item.trans}</div>
+        </div>
+      `).join("");
+    }
+
+    const F100_DATA = [
+      { ans: "Religius & Taat Ibadah sesuai HPT", pts: 35, open: false },
+      { ans: "Berilmu Luas & Gemar Literasi", pts: 25, open: false },
+      { ans: "Teladan (Uswah Hasanah) bagi Kader", pts: 20, open: false },
+      { ans: "Disiplin, Amanah & Komunikatif", pts: 12, open: false },
+      { ans: "Peduli Sosial & Membumi", pts: 8, open: false }
+    ];
+    function renderF100() {
+      document.getElementById("f100Board").innerHTML = F100_DATA.map((d, i) => `
+        <div class="f100-row ${d.open ? 'open' : 'closed'}" data-idx="${i}">
+          <span>${i + 1}. ${d.open ? d.ans : '••••••••••••••••••••'}</span>
+          <span>${d.open ? d.pts + ' pts' : '?'}</span>
+        </div>
+      `).join("");
+    }
+
+    function renderAll() {
+      updateChart();
+      renderRekap();
+      renderAbsensi();
+      renderHafalanSelect();
+      renderGroupForm();
+      renderTadaburForm();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderAyatHadis();
+      renderHPT();
+      // Games kini menggunakan thumbnail eksternal
+      renderAll();
+
+      // Main Tab Navigation
+      document.getElementById("mainNav").addEventListener("click", (e) => {
+        const btn = e.target.closest(".nav-btn");
+        if (!btn) return;
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+
+      // Sub Tab Navigation (Penilaian)
+      document.getElementById("penilaianSubNav").addEventListener("click", (e) => {
+        const btn = e.target.closest(".sub-btn");
+        if (!btn) return;
+        document.querySelectorAll(".sub-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".sub-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("sub-" + btn.dataset.sub).classList.add("active");
+      });
+
+      // Toggle Dalil Individual
+      document.getElementById("ayatHadisContainer").addEventListener("click", (e) => {
+        const btn = e.target.closest(".dalil-toggle-btn");
+        if (!btn) return;
+        const body = document.getElementById("dalil-body-" + btn.dataset.idx);
+        const isOpen = body.classList.toggle("open");
+        btn.classList.toggle("open", isOpen);
+        btn.textContent = isOpen ? "Sembunyikan Dalil" : "Tampilkan Dalil";
+      });
+
+      // Toggle Semua Dalil
+      document.getElementById("btnToggleAllDalil").addEventListener("click", (e) => {
+        const bodies = document.querySelectorAll(".dalil-body");
+        const btns = document.querySelectorAll(".dalil-toggle-btn");
+        const anyClosed = Array.from(bodies).some(b => !b.classList.contains("open"));
+        bodies.forEach(b => b.classList.toggle("open", anyClosed));
+        btns.forEach(b => {
+          b.classList.toggle("open", anyClosed);
+          b.textContent = anyClosed ? "Sembunyikan Dalil" : "Tampilkan Dalil";
+        });
+        e.target.textContent = anyClosed ? "Tutup Semua Dalil" : "Buka Semua Dalil";
+      });
+
+      // Toggle Tajwid
+      document.getElementById("btnToggleTajwid").addEventListener("click", (e) => {
+        const areas = document.querySelectorAll(".tajwid-area");
+        const isHidden = areas[0]?.classList.toggle("no-tajwid");
+        areas.forEach((el, idx) => { if (idx > 0) el.classList.toggle("no-tajwid", isHidden); });
+        e.target.textContent = isHidden ? "Tampilkan Warna Tajwid" : "Sembunyikan Warna Tajwid";
+      });
+
+      // Sync Button
+      document.getElementById("btnSyncNow").addEventListener("click", loadDataFromSheet);
+
+      // Filters
+      ["filterSearch","filterKelompok","filterPredikat"].forEach(id => {
+        document.getElementById(id).addEventListener("input", renderRekap);
+      });
+      document.getElementById("filterAbsSearch").addEventListener("input", renderAbsensi);
+
+      // Save Catatan
+      document.getElementById("rekapTableBody").addEventListener("click", (e) => {
+        const btn = e.target.closest(".btn-save-cat");
+        if (!btn) return;
+        const id = btn.dataset.id;
+        const input = document.querySelector(`.cat-input[data-id="${id}"]`);
+        const p = appState.participants.find(x => x.id === id);
+        if (p) {
+          p.catatan = input.value;
+          sendToSheet({ type: "catatan", id, catatan: p.catatan }, `Catatan ${id} tersimpan!`);
+        }
+      });
+
+      // Save Absensi
+      document.getElementById("absTableBody").addEventListener("click", (e) => {
+        const btn = e.target.closest(".btn-save-abs");
+        if (!btn) return;
+        const id = btn.dataset.id;
+        const p = appState.participants.find(x => x.id === id);
+        if (!p) return;
+        const sessions = Array.from(document.querySelectorAll(`.abs-sel[data-id="${id}"]`)).map(s => s.value);
+        p.sessions = sessions;
+        sendToSheet({ type: "absensi", id, sessions }, `Absensi ${id} tersimpan!`);
+      });
+
+      // Hafalan Select & Score Buttons
+      document.getElementById("hafParticipantSelect").addEventListener("change", renderHafalanScores);
+      document.getElementById("hafScoresContainer").addEventListener("click", (e) => {
+        const btn = e.target.closest(".score-btn");
+        if (!btn) return;
+        const pid = document.getElementById("hafParticipantSelect").value;
+        const p = appState.participants.find(x => x.id === pid);
+        if (!p) return;
+        p.hafalan[Number(btn.dataset.idx)] = Number(btn.dataset.val);
+        renderHafalanScores();
+      });
+      document.getElementById("btnSaveHafalan").addEventListener("click", () => {
+        const pid = document.getElementById("hafParticipantSelect").value;
+        const p = appState.participants.find(x => x.id === pid);
+        if (p) sendToSheet({ type: "hafalan", id: pid, scores: p.hafalan }, `Hafalan ${pid} tersimpan!`);
+      });
+
+      // Group Select & Saves
+      document.getElementById("grpSelect").addEventListener("change", renderGroupForm);
+      document.getElementById("tadGrpSelect").addEventListener("change", renderTadaburForm);
+      document.getElementById("btnSaveG1").addEventListener("click", () => {
+        const grp = document.getElementById("grpSelect").value;
+        const scores = [
+          Number(document.getElementById("g1_r1").value)||0,
+          Number(document.getElementById("g1_r2").value)||0,
+          Number(document.getElementById("g1_r3").value)||0,
+          Number(document.getElementById("g1_bn").value)||0
+        ];
+        appState.games1[grp] = scores;
+        sendToSheet({ type: "games1", kelompok: grp, scores }, `Poin Family 100 ${grp} tersimpan!`);
+      });
+      document.getElementById("btnSaveG2").addEventListener("click", () => {
+        const grp = document.getElementById("grpSelect").value;
+        const scores = [
+          Number(document.getElementById("g2_m").value)||0,
+          Number(document.getElementById("g2_n").value)||0,
+          Number(document.getElementById("g2_bn").value)||0
+        ];
+        appState.games2[grp] = scores;
+        sendToSheet({ type: "games2", kelompok: grp, scores }, `Poin TTS ${grp} tersimpan!`);
+      });
+      document.getElementById("btnSaveTadabur").addEventListener("click", () => {
+        const grp = document.getElementById("tadGrpSelect").value;
+        const afektif = ["tad_af1","tad_af2","tad_af3","tad_af4"].map(id=>Number(document.getElementById(id).value)||3);
+        const kognitif = ["tad_kg1","tad_kg2","tad_kg3","tad_kg4"].map(id=>Number(document.getElementById(id).value)||3);
+        const psikomotor = ["tad_ps1","tad_ps2","tad_ps3"].map(id=>Number(document.getElementById(id).value)||3);
+        appState.tadabur[grp] = { af: afektif, kg: kognitif, ps: psikomotor };
+        sendToSheet({ type: "tadabur", kelompok: grp, afektif, kognitif, psikomotor }, `Nilai Tadabur ${grp} tersimpan!`);
+      });
+
+      // Placeholder klik Family 100 (tautan belum diberikan)
+      const btnPlayF100 = document.getElementById("btnPlayFamily100");
+      if (btnPlayF100) {
+        btnPlayF100.addEventListener("click", (e) => {
+          e.preventDefault();
+          showToast("Tautan Family 100 Keislaman belum ditambahkan.", "error");
+        });
+      }
+
+      // Auto-sync saat halaman dibuka
+      loadDataFromSheet();
+    });
+  </script>
+</body>
+</html>

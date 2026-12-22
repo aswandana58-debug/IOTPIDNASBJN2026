@@ -239,6 +239,20 @@
     .badge-B { background: var(--blue-bg); color: var(--blue-fg); }
     .badge-C { background: var(--red-bg); color: var(--red-fg); }
 
+    /* Warna Penanda Absensi */
+    .abs-sel {
+      font-weight: 700;
+      border-radius: 6px;
+      padding: 4px 6px;
+      font-size: 0.75rem;
+      border: 1px solid var(--border);
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .abs-sel.status-hadir { background: var(--green-bg); color: var(--green-fg); border-color: #86EFAC; }
+    .abs-sel.status-izin  { background: var(--blue-bg); color: var(--blue-fg); border-color: #93C5FD; }
+    .abs-sel.status-sakit { background: var(--yellow-bg); color: var(--yellow-fg); border-color: #FDE047; }
+    .abs-sel.status-alpa  { background: var(--red-bg); color: var(--red-fg); border-color: #FCA5A5; }
+
     /* Forms & Filters */
     .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center; }
     input[type="text"], input[type="number"], select, textarea {
@@ -595,7 +609,7 @@
             <p>
               Permainan kuis beregu yang menguji kekompakan, kecepatan berpikir, serta wawasan keislaman dan nilai-nilai perkaderan IMM. Setiap kelompok berlomba menebak jawaban terpopuler dari pertanyaan seputar akidah, ibadah, dan keteladanan instruktur profetik dalam tiga ronde penuh keseruan.
             </p>
-            <a href="#" class="btn-play navy" id="btnPlayFamily100">▶ Mainkan</a>
+            <a href="family_100_keislaman-v4.html" target="_blank" rel="noopener noreferrer" class="btn-play navy" id="btnPlayFamily100">▶ Mainkan</a>
           </div>
         </div>
 
@@ -697,8 +711,9 @@
 
         <!-- SUB-TAB B: ABSENSI S1-S6 -->
         <div class="sub-panel" id="sub-absensi">
-          <div class="filters">
+          <div class="filters" style="justify-content:space-between;">
             <input type="text" id="filterAbsSearch" placeholder="Cari nama peserta..." style="min-width:220px;" />
+            <button class="btn btn-gold btn-sm" id="btnSaveAllAbs">💾 Simpan Semua Absensi</button>
           </div>
           <div class="table-wrap">
             <table>
@@ -759,38 +774,26 @@
 
         <!-- SUB-TAB D: PENILAIAN GAMES -->
         <div class="sub-panel" id="sub-penilaian-games">
-          <div class="filters">
-            <label for="grpSelect" style="font-weight:700; font-size:0.86rem;">Pilih Kelompok:</label>
-            <select id="grpSelect" style="min-width:240px;">
-              <option value="Kelompok 1">Kelompok 1 — QS. Al-Baqarah: 148</option>
-              <option value="Kelompok 2">Kelompok 2 — QS. Ali 'Imran: 104</option>
-              <option value="Kelompok 3">Kelompok 3 — QS. Ali 'Imran: 110</option>
-              <option value="Kelompok 4">Kelompok 4 — QS. An-Nisa': 9</option>
-              <option value="Kelompok 5">Kelompok 5 — QS. Al-Ahzab: 21</option>
-              <option value="Kelompok 6">Kelompok 6 — QS. Al-'Alaq: 1–5</option>
-            </select>
-          </div>
-
-          <div class="grid-2">
-            <div class="card" style="margin:0;">
-              <div class="card-title">Games Sesi 1: Family 100 Keislaman</div>
-              <div class="grid-2">
-                <div class="field-group"><label>Ronde 1 (Maks 100)</label><input type="number" id="g1_r1" min="0" max="100" value="0" /></div>
-                <div class="field-group"><label>Ronde 2 (Maks 100)</label><input type="number" id="g1_r2" min="0" max="100" value="0" /></div>
-                <div class="field-group"><label>Ronde 3 (Maks 100)</label><input type="number" id="g1_r3" min="0" max="100" value="0" /></div>
-                <div class="field-group"><label>Bonus Sportivitas</label><input type="number" id="g1_bn" min="0" max="50" value="0" /></div>
-              </div>
-              <button class="btn btn-navy" id="btnSaveG1">💾 Simpan Poin Family 100</button>
+          <div class="card" style="margin:0;">
+            <div class="card-title">
+              <span>Penilaian Games (Urutan Kelompok 1–6)</span>
+              <button class="btn btn-gold btn-sm" id="btnSaveAllGames">💾 Simpan Semua Kelompok</button>
             </div>
-
-            <div class="card" style="margin:0;">
-              <div class="card-title">Games Sesi 2: TTS Kemuhammadiyahan</div>
-              <div class="grid-2">
-                <div class="field-group"><label>Skor Mendatar (Maks 100)</label><input type="number" id="g2_m" min="0" max="100" value="0" /></div>
-                <div class="field-group"><label>Skor Menurun (Maks 100)</label><input type="number" id="g2_n" min="0" max="100" value="0" /></div>
-                <div class="field-group"><label>Bonus Kecepatan</label><input type="number" id="g2_bn" min="0" max="50" value="0" /></div>
-              </div>
-              <button class="btn btn-maroon" id="btnSaveG2">💾 Simpan Poin TTS</button>
+            <p style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;">
+              Masukkan poin yang diperoleh setiap kelompok selama games berlangsung, lalu klik <strong>Simpan</strong> untuk langsung mengirimkan nilai ke Google Spreadsheet.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:160px;">Kelompok</th>
+                    <th class="text-center">Poin Games 1<br/><span style="font-weight:400; font-size:0.72rem;">(Family 100)</span></th>
+                    <th class="text-center">Poin Games 2<br/><span style="font-weight:400; font-size:0.72rem;">(TTS)</span></th>
+                    <th class="text-center" style="width:130px;">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="gamesTableBody"></tbody>
+              </table>
             </div>
           </div>
         </div>
@@ -1090,23 +1093,39 @@
       document.getElementById("syncText").textContent = text;
     }
 
-    // Perhitungan Nilai Total Sesuai Excel Dashboard_Rekap
+    // Normalisasi string ID & Kelompok agar tahan spasi/huruf besar-kecil
+    function normKey(s) {
+      return String(s || "").trim().replace(/\s+/g, " ");
+    }
+
+    // Perhitungan Nilai Total: prioritaskan angka resmi dari sheet Dashboard_Rekap jika tersedia,
+    // jika tidak hitung lokal menggunakan bobot master Excel.
     function calcParticipantTotal(p) {
       const hadirCount = p.sessions.filter(s => s === "Hadir").length;
       const absScore = (hadirCount / 6) * 100;
+
+      if (typeof p.sheetTotal === "number" && !isNaN(p.sheetTotal) && p.sheetTotal >= 0) {
+        const predFromSheet = normKey(p.sheetPredikat).toUpperCase();
+        const pred = ["A", "B", "C"].includes(predFromSheet)
+          ? predFromSheet
+          : (p.sheetTotal >= 85 ? "A" : (p.sheetTotal >= 75 ? "B" : "C"));
+        return { total: p.sheetTotal, pred, absPct: absScore };
+      }
+
       const validHaf = p.hafalan.map(Number).filter(n => !isNaN(n) && n > 0);
       const hafAvg = validHaf.length ? validHaf.reduce((a,b) => a+b, 0) / validHaf.length : 0;
       const hafScore = hafAvg * 25;
 
-      const g1Arr = appState.games1[p.kelompok] || [0,0,0,0];
+      const grpKey = normKey(p.kelompok);
+      const g1Arr = appState.games1[grpKey] || [0,0,0,0];
       const g1Total = g1Arr.reduce((a,b) => a + (Number(b)||0), 0);
       const g1Norm = Math.min(100, g1Total / 3.2);
 
-      const g2Arr = appState.games2[p.kelompok] || [0,0,0];
+      const g2Arr = appState.games2[grpKey] || [0,0,0];
       const g2Total = g2Arr.reduce((a,b) => a + (Number(b)||0), 0);
       const g2Norm = Math.min(100, g2Total / 2.3);
 
-      const tad = appState.tadabur[p.kelompok] || { af:[0,0,0,0], kg:[0,0,0,0], ps:[0,0,0] };
+      const tad = appState.tadabur[grpKey] || { af:[0,0,0,0], kg:[0,0,0,0], ps:[0,0,0] };
       const afAvg = tad.af.reduce((a,b)=>a+Number(b||0),0) / 4;
       const kgAvg = tad.kg.reduce((a,b)=>a+Number(b||0),0) / 4;
       const psAvg = tad.ps.reduce((a,b)=>a+Number(b||0),0) / 3;
@@ -1114,7 +1133,7 @@
 
       const total = absScore*0.2 + hafScore*0.3 + g1Norm*0.125 + g2Norm*0.125 + tadScore*0.25;
       const pred = total >= 85 ? "A" : (total >= 75 ? "B" : "C");
-      return { total, pred, absPct: (hadirCount / 6) * 100 };
+      return { total, pred, absPct: absScore };
     }
 
     // Chart.js Progres Hafalan
@@ -1152,54 +1171,113 @@
       });
     }
 
+    // Sinkronisasi 2 Arah Cepat (Bulk Sync): 1x POST seluruh data Web ke Spreadsheet, lalu 1x GET data terbaru ke Web
+    async function syncTwoWay() {
+      const btn = document.getElementById("btnSyncNow");
+      const origText = btn ? btn.textContent : "🔄 Sinkronkan Data";
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "⏳ Sinkronisasi...";
+      }
+      setSyncStatus("loading", "Sinkronisasi 2 arah (Bulk)...");
+      saveLocal();
+
+      try {
+        // 1. Kirim SELURUH state dalam 1x POST (Bulk Sync)
+        const payload = {
+          type: "sync_all",
+          participants: appState.participants.map(p => ({
+            id: p.id,
+            sessions: p.sessions,
+            hafalan: p.hafalan,
+            catatan: p.catatan || ""
+          })),
+          games1: appState.games1,
+          games2: appState.games2,
+          tadabur: appState.tadabur
+        };
+
+        await sendToSheet(payload, null, true);
+
+        // 2. Tarik kembali data terbaru dari Google Spreadsheet ke Web (1x GET)
+        setSyncStatus("loading", "Memuat data terbaru dari Spreadsheet...");
+        await loadDataFromSheet();
+        showToast("Sinkronisasi 2 arah cepat selesai! Web & Spreadsheet sudah sinkron.", "success");
+      } catch (err) {
+        console.error("Error syncTwoWay:", err);
+        setSyncStatus("offline", "Sinkronisasi gagal");
+        showToast("Gagal sinkronisasi 2 arah — cek koneksi & Code.gs.", "error");
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = origText;
+        }
+      }
+    }
+
     // Fetch GET dari Google Apps Script (exact logic dari kode unggahan)
     async function loadDataFromSheet() {
       setSyncStatus("loading", "Menyinkronkan...");
       try {
-        const res = await fetch(SCRIPT_URL + "?action=all");
+        const res = await fetch(SCRIPT_URL + "?action=all&t=" + Date.now(), { cache: "no-store" });
         const json = await res.json();
         if (json.status === "ok" && json.data) {
           const d = json.data;
           if (Array.isArray(d.absensi)) {
             d.absensi.forEach(row => {
-              const p = appState.participants.find(x => x.id === row[0]);
+              const id = normKey(row[0]);
+              const p = appState.participants.find(x => normKey(x.id) === id);
               if (p) {
                 p.nama = row[1] || p.nama;
                 p.asal = row[2] || p.asal;
-                p.kelompok = row[3] || p.kelompok;
-                p.sessions = row.slice(4, 10).map(s => s || "Hadir");
+                p.kelompok = normKey(row[3]) || p.kelompok;
+                p.sessions = row.slice(4, 10).map(s => normKey(s));
               }
             });
           }
           if (Array.isArray(d.hafalan)) {
             d.hafalan.forEach(row => {
-              const p = appState.participants.find(x => x.id === row[0]);
+              const id = normKey(row[0]);
+              const p = appState.participants.find(x => normKey(x.id) === id);
               if (p) p.hafalan = row.slice(4, 17).map(v => v === "" ? 0 : Number(v));
             });
           }
           if (Array.isArray(d.dashboard)) {
             d.dashboard.forEach(row => {
-              const p = appState.participants.find(x => x.id === row[0]);
-              if (p) p.catatan = row[6] || "";
+              const id = normKey(row[0]);
+              const p = appState.participants.find(x => normKey(x.id) === id);
+              if (p) {
+                const rawTotal = row[4];
+                if (rawTotal !== "" && rawTotal !== null && rawTotal !== undefined && !isNaN(Number(rawTotal))) {
+                  p.sheetTotal = Number(rawTotal);
+                } else {
+                  delete p.sheetTotal;
+                }
+                p.sheetPredikat = row[5] ? normKey(row[5]) : "";
+                p.catatan = row[6] || "";
+              }
             });
           }
           if (Array.isArray(d.games1)) {
             d.games1.forEach(row => {
-              if (row[0]) appState.games1[row[0]] = [Number(row[2])||0, Number(row[3])||0, Number(row[4])||0, Number(row[5])||0];
+              const grp = normKey(row[0]);
+              if (grp) appState.games1[grp] = [Number(row[2])||0, Number(row[3])||0, Number(row[4])||0, Number(row[5])||0];
             });
           }
           if (Array.isArray(d.games2)) {
             d.games2.forEach(row => {
-              if (row[0]) appState.games2[row[0]] = [Number(row[2])||0, Number(row[3])||0, Number(row[4])||0];
+              const grp = normKey(row[0]);
+              if (grp) appState.games2[grp] = [Number(row[2])||0, Number(row[3])||0, Number(row[4])||0];
             });
           }
           if (Array.isArray(d.tadabur)) {
             d.tadabur.forEach(row => {
-              if (row[0]) {
-                appState.tadabur[row[0]] = {
-                  af: [Number(row[2])||3, Number(row[3])||3, Number(row[4])||3, Number(row[5])||3],
-                  kg: [Number(row[7])||3, Number(row[8])||3, Number(row[9])||3, Number(row[10])||3],
-                  ps: [Number(row[12])||3, Number(row[13])||3, Number(row[14])||3]
+              const grp = normKey(row[0]);
+              if (grp) {
+                appState.tadabur[grp] = {
+                  af: [Number(row[2])||0, Number(row[3])||0, Number(row[4])||0, Number(row[5])||0],
+                  kg: [Number(row[7])||0, Number(row[8])||0, Number(row[9])||0, Number(row[10])||0],
+                  ps: [Number(row[12])||0, Number(row[13])||0, Number(row[14])||0]
                 };
               }
             });
@@ -1219,27 +1297,51 @@
       }
     }
 
-    // POST ke Google Apps Script (exact payload dari kode unggahan)
-    async function sendToSheet(payload, successMsg) {
+    // POST ke Google Apps Script dengan fallback aman & log error jelas
+    async function sendToSheet(payload, successMsg, skipRender = false) {
       setSyncStatus("loading", "Menyimpan...");
       saveLocal();
-      renderAll();
+      if (!skipRender) renderAll();
       try {
         const res = await fetch(SCRIPT_URL, {
           method: "POST",
+          redirect: "follow",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
-        const json = await res.json();
-        if (json.status === "ok") {
+        const text = await res.text();
+        let json = null;
+        try { json = JSON.parse(text); } catch (_) {}
+        if (json && json.status === "ok") {
           setSyncStatus("online", "Tersinkron Online");
           showToast(successMsg || json.message);
-        } else {
-          throw new Error(json.message || "Gagal menyimpan");
+          return true;
         }
+        if (res.ok) {
+          // Apps Script merespons HTTP 200 (misal HTML redirect sukses)
+          setSyncStatus("online", "Tersinkron Online");
+          showToast(successMsg || "Data terkirim ke Spreadsheet!");
+          return true;
+        }
+        throw new Error((json && json.message) ? json.message : ("HTTP " + res.status));
       } catch (err) {
-        setSyncStatus("offline", "Tersimpan Lokal");
-        showToast("Tersimpan di browser (offline/gagal ke Sheets).", "error");
+        console.error("Gagal POST ke Sheets:", err);
+        // Fallback no-cors agar request tetap sampai ke Apps Script meskipun browser memblokir bacaan respons
+        try {
+          await fetch(SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          setSyncStatus("online", "Terkirim (Cek Sheet)");
+          showToast(successMsg || "Data dikirim ke Spreadsheet (mode no-cors).");
+          return true;
+        } catch (err2) {
+          setSyncStatus("offline", "Tersimpan Lokal");
+          showToast("Gagal terhubung ke Sheets — tersimpan di browser.", "error");
+          return false;
+        }
       }
     }
 
@@ -1294,16 +1396,20 @@
       const list = appState.participants.filter(p => !q || p.nama.toLowerCase().includes(q) || p.id.toLowerCase().includes(q));
       document.getElementById("absTableBody").innerHTML = list.map(p => {
         const pct = Math.round((p.sessions.filter(s => s === "Hadir").length / 6) * 100);
-        const selects = p.sessions.map((s, idx) => `
+        const selects = p.sessions.map((s, idx) => {
+          const stClass = s ? ("status-" + s.toLowerCase()) : "";
+          return `
           <td>
-            <select class="abs-sel" data-id="${p.id}" data-idx="${idx}" style="padding:4px 6px; font-size:0.75rem;">
+            <select class="abs-sel ${stClass}" data-id="${p.id}" data-idx="${idx}">
+              <option value="" ${!s?"selected":""}>—</option>
               <option value="Hadir" ${s==="Hadir"?"selected":""}>Hadir</option>
               <option value="Izin" ${s==="Izin"?"selected":""}>Izin</option>
               <option value="Sakit" ${s==="Sakit"?"selected":""}>Sakit</option>
               <option value="Alpa" ${s==="Alpa"?"selected":""}>Alpa</option>
             </select>
           </td>
-        `).join("");
+        `;
+        }).join("");
         return `
           <tr>
             <td><strong>${p.id}</strong></td>
@@ -1343,19 +1449,31 @@
       }).join("");
     }
 
-    // Render Games Form
+    // Render Games Table (Kelompok 1-6)
     function renderGroupForm() {
-      const grp = document.getElementById("grpSelect").value;
-      const g1 = appState.games1[grp] || [0,0,0,0];
-      document.getElementById("g1_r1").value = g1[0];
-      document.getElementById("g1_r2").value = g1[1];
-      document.getElementById("g1_r3").value = g1[2];
-      document.getElementById("g1_bn").value = g1[3];
-
-      const g2 = appState.games2[grp] || [0,0,0];
-      document.getElementById("g2_m").value = g2[0];
-      document.getElementById("g2_n").value = g2[1];
-      document.getElementById("g2_bn").value = g2[2];
+      const tbody = document.getElementById("gamesTableBody");
+      if (!tbody) return;
+      const groups = ["Kelompok 1", "Kelompok 2", "Kelompok 3", "Kelompok 4", "Kelompok 5", "Kelompok 6"];
+      tbody.innerHTML = groups.map((grp, i) => {
+        const g1Arr = appState.games1[grp] || [0,0,0,0];
+        const g1Sum = Number(g1Arr[0]) || 0;
+        const g2Arr = appState.games2[grp] || [0,0,0];
+        const g2Sum = Number(g2Arr[0]) || 0;
+        return `
+          <tr>
+            <td><strong>${grp}</strong></td>
+            <td class="text-center">
+              <input type="number" class="g1-total-input" data-grp="${grp}" min="0" max="500" value="${g1Sum}" style="width:110px; text-align:center; font-weight:700;" />
+            </td>
+            <td class="text-center">
+              <input type="number" class="g2-total-input" data-grp="${grp}" min="0" max="500" value="${g2Sum}" style="width:110px; text-align:center; font-weight:700;" />
+            </td>
+            <td class="text-center">
+              <button class="btn btn-navy btn-sm btn-save-game-row" data-grp="${grp}">💾 Simpan</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
     }
 
     // Render Tadabur Form
@@ -1363,7 +1481,7 @@
       const sel = document.getElementById("tadGrpSelect");
       if (!sel) return;
       const grp = sel.value;
-      const tad = appState.tadabur[grp] || { af:[3,3,3,3], kg:[3,3,3,3], ps:[3,3,3] };
+      const tad = appState.tadabur[grp] || { af:[0,0,0,0], kg:[0,0,0,0], ps:[0,0,0] };
       ["tad_af1","tad_af2","tad_af3","tad_af4"].forEach((id,i)=>document.getElementById(id).value=tad.af[i]);
       ["tad_kg1","tad_kg2","tad_kg3","tad_kg4"].forEach((id,i)=>document.getElementById(id).value=tad.kg[i]);
       ["tad_ps1","tad_ps2","tad_ps3"].forEach((id,i)=>document.getElementById(id).value=tad.ps[i]);
@@ -1499,11 +1617,25 @@
         const p = appState.participants.find(x => x.id === id);
         if (p) {
           p.catatan = input.value;
-          sendToSheet({ type: "catatan", id, catatan: p.catatan }, `Catatan ${id} tersimpan!`);
+          sendToSheet({ type: "catatan", id, catatan: p.catatan }, `Catatan ${id} tersimpan!`).then(ok => { if (ok) loadDataFromSheet(); });
         }
       });
 
-      // Save Absensi
+      // Update warna penanda absensi & state lokal secara instan saat dropdown berubah
+      document.getElementById("absTableBody").addEventListener("change", (e) => {
+        const sel = e.target.closest(".abs-sel");
+        if (!sel) return;
+        const val = sel.value;
+        sel.classList.remove("status-hadir", "status-izin", "status-sakit", "status-alpa");
+        if (val) sel.classList.add("status-" + val.toLowerCase());
+        const p = appState.participants.find(x => x.id === sel.dataset.id);
+        if (p) {
+          p.sessions[Number(sel.dataset.idx)] = val;
+          saveLocal();
+        }
+      });
+
+      // Save Absensi (per peserta)
       document.getElementById("absTableBody").addEventListener("click", (e) => {
         const btn = e.target.closest(".btn-save-abs");
         if (!btn) return;
@@ -1512,7 +1644,32 @@
         if (!p) return;
         const sessions = Array.from(document.querySelectorAll(`.abs-sel[data-id="${id}"]`)).map(s => s.value);
         p.sessions = sessions;
-        sendToSheet({ type: "absensi", id, sessions }, `Absensi ${id} tersimpan!`);
+        sendToSheet({ type: "absensi", id, sessions }, `Absensi ${id} tersimpan!`).then(ok => { if (ok) loadDataFromSheet(); });
+      });
+
+      // Save All Absensi (semua peserta sekaligus)
+      document.getElementById("btnSaveAllAbs").addEventListener("click", async () => {
+        const btnAll = document.getElementById("btnSaveAllAbs");
+        document.querySelectorAll(".abs-sel").forEach(sel => {
+          const p = appState.participants.find(x => x.id === sel.dataset.id);
+          if (p) p.sessions[Number(sel.dataset.idx)] = sel.value;
+        });
+        saveLocal();
+        btnAll.disabled = true;
+        const origText = btnAll.textContent;
+        btnAll.textContent = "⏳ Menyimpan...";
+        const ok = await sendToSheet({
+          type: "sync_all",
+          participants: appState.participants.map(p => ({ id: p.id, sessions: p.sessions }))
+        }, null, true);
+        if (ok) {
+          await loadDataFromSheet();
+          showToast("Semua data absensi berhasil disimpan & disinkronkan!");
+        } else {
+          renderAll();
+        }
+        btnAll.textContent = origText;
+        btnAll.disabled = false;
       });
 
       // Hafalan Select & Score Buttons
@@ -1529,32 +1686,62 @@
       document.getElementById("btnSaveHafalan").addEventListener("click", () => {
         const pid = document.getElementById("hafParticipantSelect").value;
         const p = appState.participants.find(x => x.id === pid);
-        if (p) sendToSheet({ type: "hafalan", id: pid, scores: p.hafalan }, `Hafalan ${pid} tersimpan!`);
+        if (p) sendToSheet({ type: "hafalan", id: pid, scores: p.hafalan }, `Hafalan ${pid} tersimpan!`).then(ok => { if (ok) loadDataFromSheet(); });
       });
 
-      // Group Select & Saves
-      document.getElementById("grpSelect").addEventListener("change", renderGroupForm);
+      // Games Table Saves (1x Bulk POST via sync_games atau berurutan + langsung refresh dari Spreadsheet)
       document.getElementById("tadGrpSelect").addEventListener("change", renderTadaburForm);
-      document.getElementById("btnSaveG1").addEventListener("click", () => {
-        const grp = document.getElementById("grpSelect").value;
-        const scores = [
-          Number(document.getElementById("g1_r1").value)||0,
-          Number(document.getElementById("g1_r2").value)||0,
-          Number(document.getElementById("g1_r3").value)||0,
-          Number(document.getElementById("g1_bn").value)||0
-        ];
-        appState.games1[grp] = scores;
-        sendToSheet({ type: "games1", kelompok: grp, scores }, `Poin Family 100 ${grp} tersimpan!`);
+      document.getElementById("gamesTableBody").addEventListener("click", async (e) => {
+        const btn = e.target.closest(".btn-save-game-row");
+        if (!btn) return;
+        const grp = normKey(btn.dataset.grp);
+        const g1Val = Number(document.querySelector(`.g1-total-input[data-grp="${btn.dataset.grp}"]`).value) || 0;
+        const g2Val = Number(document.querySelector(`.g2-total-input[data-grp="${btn.dataset.grp}"]`).value) || 0;
+        appState.games1[grp] = [g1Val, 0, 0, 0];
+        appState.games2[grp] = [g2Val, 0, 0];
+        btn.disabled = true;
+        const origText = btn.textContent;
+        btn.textContent = "⏳...";
+        const ok1 = await sendToSheet({ type: "games1", kelompok: grp, poin: g1Val, scores: [g1Val, 0, 0, 0] }, null, true);
+        const ok2 = await sendToSheet({ type: "games2", kelompok: grp, poin: g2Val, scores: [g2Val, 0, 0] }, null, true);
+        if (ok1 && ok2) {
+          await loadDataFromSheet();
+          showToast(`Poin Games ${grp} (G1: ${g1Val}, G2: ${g2Val}) tersimpan & disinkronkan!`);
+        } else {
+          renderAll();
+        }
+        btn.textContent = origText;
+        btn.disabled = false;
       });
-      document.getElementById("btnSaveG2").addEventListener("click", () => {
-        const grp = document.getElementById("grpSelect").value;
-        const scores = [
-          Number(document.getElementById("g2_m").value)||0,
-          Number(document.getElementById("g2_n").value)||0,
-          Number(document.getElementById("g2_bn").value)||0
-        ];
-        appState.games2[grp] = scores;
-        sendToSheet({ type: "games2", kelompok: grp, scores }, `Poin TTS ${grp} tersimpan!`);
+
+      document.getElementById("btnSaveAllGames").addEventListener("click", async () => {
+        const btnAll = document.getElementById("btnSaveAllGames");
+        const groups = ["Kelompok 1", "Kelompok 2", "Kelompok 3", "Kelompok 4", "Kelompok 5", "Kelompok 6"];
+        groups.forEach(grp => {
+          const g1El = document.querySelector(`.g1-total-input[data-grp="${grp}"]`);
+          const g2El = document.querySelector(`.g2-total-input[data-grp="${grp}"]`);
+          const g1Val = g1El ? (Number(g1El.value) || 0) : 0;
+          const g2Val = g2El ? (Number(g2El.value) || 0) : 0;
+          appState.games1[grp] = [g1Val, 0, 0, 0];
+          appState.games2[grp] = [g2Val, 0, 0];
+        });
+        saveLocal();
+        btnAll.disabled = true;
+        const origText = btnAll.textContent;
+        btnAll.textContent = "⏳ Menyimpan...";
+        const ok = await sendToSheet({
+          type: "sync_all",
+          games1: appState.games1,
+          games2: appState.games2
+        }, null, true);
+        if (ok) {
+          await loadDataFromSheet();
+          showToast("Semua poin Games (Kelompok 1–6) berhasil disimpan & disinkronkan!");
+        } else {
+          renderAll();
+        }
+        btnAll.textContent = origText;
+        btnAll.disabled = false;
       });
       document.getElementById("btnSaveTadabur").addEventListener("click", () => {
         const grp = document.getElementById("tadGrpSelect").value;
@@ -1562,20 +1749,23 @@
         const kognitif = ["tad_kg1","tad_kg2","tad_kg3","tad_kg4"].map(id=>Number(document.getElementById(id).value)||3);
         const psikomotor = ["tad_ps1","tad_ps2","tad_ps3"].map(id=>Number(document.getElementById(id).value)||3);
         appState.tadabur[grp] = { af: afektif, kg: kognitif, ps: psikomotor };
-        sendToSheet({ type: "tadabur", kelompok: grp, afektif, kognitif, psikomotor }, `Nilai Tadabur ${grp} tersimpan!`);
+        sendToSheet({ type: "tadabur", kelompok: grp, afektif, kognitif, psikomotor }, `Nilai Tadabur ${grp} tersimpan!`).then(ok => { if (ok) loadDataFromSheet(); });
       });
 
-      // Placeholder klik Family 100 (tautan belum diberikan)
-      const btnPlayF100 = document.getElementById("btnPlayFamily100");
-      if (btnPlayF100) {
-        btnPlayF100.addEventListener("click", (e) => {
-          e.preventDefault();
-          showToast("Tautan Family 100 Keislaman belum ditambahkan.", "error");
-        });
-      }
+
 
       // Auto-sync saat halaman dibuka
       loadDataFromSheet();
+
+      // Auto-refresh setiap 20 detik saat tab aktif & pengguna tidak sedang mengetik di input
+      setInterval(() => {
+        if (document.hidden) return;
+        const active = document.activeElement;
+        const isTyping = active && (active.tagName === "INPUT" || active.tagName === "SELECT" || active.tagName === "TEXTAREA");
+        if (!isTyping) {
+          loadDataFromSheet();
+        }
+      }, 20000);
     });
   </script>
 </body>

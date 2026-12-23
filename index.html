@@ -198,3 +198,352 @@
     .kpi-card.red { border-top-color: #DC2626; }
     .kpi-label { font-size: 0.74rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
     .kpi-value { font-size: 1.55rem; font-weight: 800; color: var(--text); margin-top: 4px; }
+
+    /* Sub Tabs (dari kode unggahan) */
+    .sub-nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #E2E8F0;
+      padding-bottom: 10px;
+    }
+    .sub-btn {
+      background: #F1F5F9;
+      color: var(--text);
+      border: 1px solid transparent;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .sub-btn:hover { background: #E2E8F0; color: var(--maroon); }
+    .sub-btn.active { background: var(--navy); color: #fff; box-shadow: 0 3px 10px rgba(30, 58, 95, 0.22); }
+    .sub-panel { display: none; }
+    .sub-panel.active { display: block; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid #E2E8F0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; background: #fff; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid #E2E8F0; text-align: left; vertical-align: middle; }
+    th { background: var(--navy); color: #fff; font-weight: 600; white-space: nowrap; }
+    tr:nth-child(even) td { background: #F8FAFC; }
+    tr:hover td { background: #FDF6E3; }
+    .text-center { text-align: center; }
+
+    /* Badges */
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+    .badge-A { background: var(--green-bg); color: var(--green-fg); }
+    .badge-B { background: var(--blue-bg); color: var(--blue-fg); }
+    .badge-C { background: var(--red-bg); color: var(--red-fg); }
+
+    /* Warna Penanda Absensi */
+    .abs-sel {
+      font-weight: 700;
+      border-radius: 6px;
+      padding: 4px 6px;
+      font-size: 0.75rem;
+      border: 1px solid var(--border);
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .abs-sel.status-hadir { background: var(--green-bg); color: var(--green-fg); border-color: #86EFAC; }
+    .abs-sel.status-izin  { background: var(--blue-bg); color: var(--blue-fg); border-color: #93C5FD; }
+    .abs-sel.status-sakit { background: var(--yellow-bg); color: var(--yellow-fg); border-color: #FDE047; }
+    .abs-sel.status-alpa  { background: var(--red-bg); color: var(--red-fg); border-color: #FCA5A5; }
+
+    /* Forms & Filters */
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center; }
+    input[type="text"], input[type="number"], select, textarea {
+      font-family: inherit;
+      font-size: 0.84rem;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+    }
+    input:focus, select:focus, textarea:focus { outline: 2px solid rgba(124,29,37,0.2); border-color: var(--maroon); }
+    .field-group { margin-bottom: 12px; }
+    .field-group label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 4px; color: var(--navy); }
+
+    /* Score Buttons 1-4 (dari kode unggahan) */
+    .score-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      background: #fff;
+    }
+    .score-label { font-weight: 600; font-size: 0.85rem; }
+    .score-cat { font-size: 0.72rem; color: var(--muted); display: block; }
+    .score-btns { display: flex; gap: 6px; }
+    .score-btn {
+      width: 38px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .score-btn.active { background: var(--maroon); color: #fff; border-color: var(--maroon); }
+    .score-btn:hover { border-color: var(--maroon); }
+
+    /* Arabic & Tajwid Styling */
+    .arabic-box {
+      font-family: 'Amiri', serif;
+      font-size: 1.95rem;
+      line-height: 2.65;
+      direction: rtl;
+      text-align: right;
+      background: var(--gold-soft);
+      padding: 18px 22px;
+      border-radius: 12px;
+      border: 1px solid #F3E5AB;
+      margin: 12px 0;
+      color: #0F172A;
+    }
+    .tajwid-legend { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 14px; }
+    .taj-pill { font-size: 0.74rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; color: #fff; }
+    .tw-mad         { color: #1D4ED8; font-weight: 700; }
+    .tw-qalqalah    { color: #059669; font-weight: 700; }
+    .tw-idgham-bi   { color: #DC2626; font-weight: 700; }
+    .tw-idgham-bila { color: #7C3AED; font-weight: 700; }
+    .tw-ikhfa       { color: #D97706; font-weight: 700; }
+    .tw-idzhar      { color: #0F766E; font-weight: 700; }
+    .tw-iqlab       { color: #BE185D; font-weight: 700; }
+    .tw-ikhfa-sy    { color: #9333EA; font-weight: 700; }
+    .tw-idzhar-sy   { color: #334155; font-weight: 700; }
+    .no-tajwid .tw-mad, .no-tajwid .tw-qalqalah, .no-tajwid .tw-idgham-bi,
+    .no-tajwid .tw-idgham-bila, .no-tajwid .tw-ikhfa, .no-tajwid .tw-idzhar,
+    .no-tajwid .tw-iqlab, .no-tajwid .tw-ikhfa-sy, .no-tajwid .tw-idzhar-sy {
+      color: inherit !important; font-weight: inherit !important;
+    }
+
+    .ayat-card {
+      background: #fff;
+      border: 1px solid #E2E8F0;
+      border-top: 4px solid var(--maroon);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .ayat-card.hadis { border-top-color: var(--gold); }
+    .ayat-card.hpt { border-top-color: var(--navy); }
+    .ayat-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .ayat-head h3 { font-size: 1.05rem; color: var(--maroon); font-weight: 800; }
+    .ayat-card.hadis .ayat-head h3 { color: #9A7B16; }
+    .ayat-card.hpt .ayat-head h3 { color: var(--navy); }
+    .tag-tema { font-size: 0.74rem; font-weight: 700; background: #F1F5F9; color: var(--navy); padding: 3px 10px; border-radius: 999px; }
+    .terjemah-box { font-size: 0.9rem; color: var(--text); background: #F8FAFC; padding: 12px 14px; border-radius: 8px; border-left: 4px solid var(--navy); margin-bottom: 10px; }
+    .konteks-box { font-size: 0.88rem; color: var(--text); background: #FDF6E3; padding: 12px 14px; border-radius: 8px; border-left: 4px solid var(--gold); margin-bottom: 10px; }
+    .tajwid-detail { font-size: 0.8rem; color: var(--text); background: #fff; border: 1px dashed var(--border); border-radius: 8px; padding: 10px 12px; }
+    .tajwid-detail strong { color: var(--navy); }
+
+    /* Chart */
+    .chart-wrap { position: relative; height: 280px; width: 100%; }
+
+    /* Games */
+    .f100-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-radius: 8px; margin-bottom: 8px; font-weight: 700; font-size: 0.88rem; cursor: pointer; transition: 0.2s; }
+    .f100-row.closed { background: #E2E8F0; color: var(--muted); }
+    .f100-row.open { background: var(--navy); color: #fff; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #1E293B;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 200;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast.success { background: #166534; }
+    .toast.error { background: #991B1B; }
+
+    footer { text-align: center; font-size: 0.78rem; color: var(--muted); padding: 20px 16px 32px; }
+  
+    .dalil-toggle-btn {
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--maroon);
+      background: #fff;
+      color: var(--maroon);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .dalil-toggle-btn:hover { background: var(--maroon); color: #fff; }
+    .dalil-toggle-btn.open { background: var(--maroon); color: #fff; }
+    .ayat-card.hadis .dalil-toggle-btn { border-color: #9A7B16; color: #9A7B16; }
+    .ayat-card.hadis .dalil-toggle-btn:hover,
+    .ayat-card.hadis .dalil-toggle-btn.open { background: #9A7B16; color: #fff; }
+    .dalil-body { display: none; margin-top: 12px; animation: fadeIn 0.2s ease; }
+    .dalil-body.open { display: block; }
+
+  
+    .game-thumb {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid #E2E8F0;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .game-thumb:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+    }
+    .game-thumb-banner {
+      padding: 26px 20px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+    }
+    .game-thumb-banner.family {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    }
+    .game-thumb-banner.tts {
+      background: linear-gradient(135deg, var(--maroon-dark) 0%, var(--maroon) 100%);
+    }
+    .game-thumb-icon {
+      font-size: 2.2rem;
+      line-height: 1;
+    }
+    .game-thumb-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.2);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .game-thumb-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+    .game-thumb-body h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .game-thumb-body p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.6;
+      flex: 1;
+    }
+    .btn-play {
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 10px 18px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.18s ease;
+    }
+    .btn-play.navy { background: var(--navy); color: #fff; }
+    .btn-play.navy:hover { background: var(--navy-light); }
+    .btn-play.maroon { background: var(--maroon); color: #fff; }
+    .btn-play.maroon:hover { background: var(--maroon-dark); }
+
+
+    /* Fullscreen Overlay Game Family 100 */
+    .game-overlay {
+      position: fixed;
+      inset: 0;
+      background: #0F172A;
+      z-index: 9999;
+      display: none;
+      flex-direction: column;
+    }
+    .game-overlay.open {
+      display: flex;
+    }
+    .game-overlay-bar {
+      background: linear-gradient(135deg, var(--maroon-dark) 0%, var(--navy) 100%);
+      color: #fff;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--gold);
+      flex-shrink: 0;
+    }
+    .game-overlay-frame {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: #0F172A;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <h1>SIM-IoT PIDNAS PC IMM Bojonegoro 2026</h1>
+        <p>Intelektualitas Profetik — Membentuk Instruktur Cendekia untuk Perkaderan yang Membumi dan Berdampak</p>
+      </div>
+      <div class="sync-bar">
+        <span class="badge-sync" id="syncStatus"><span class="dot" id="syncDot"></span> <span id="syncText">Menyiapkan koneksi...</span></span>
+        <button class="btn btn-gold btn-sm" id="btnSyncNow">🔄 Sinkronkan Data</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVIGASI UTAMA -->
+  <nav class="main-nav" id="mainNav">
+    <button class="nav-btn active" data-tab="beranda">1. Beranda</button>
+    <button class="nav-btn" data-tab="ayat-hadis">2. Ayat-ayat Perkaderan &amp; Hadis</button>
+    <button class="nav-btn" data-tab="hpt">3. Bacaan Sholat (HPT)</button>
+    <button class="nav-btn" data-tab="games">4. Games Ke-IoT-an</button>
+    <button class="nav-btn" data-tab="tadabur">5. Konsep Tadabur Makna</button>
+  </nav>
+
+  <main class="container">
+
+    <!-- ==================== 1. BERANDA ==================== -->
+    <section class="tab-panel active" id="tab-beranda">
+      <div class="hero-box">
+        <h2>Grand Design Kegiatan IoT dalam PIDNAS PC IMM Bojonegoro 2026</h2>
+        <p>
+          <strong>Pelatihan Instruktur Dasar Nasional (PIDNAS)</strong> PC IMM Bojonegoro 2026 mengusung tema besar <em>“Intelektualitas Profetik: Membentuk Instruktur Cendekia untuk Perkaderan yang Membumi dan Berdampak”</em>. Dalam ekosistem perkaderan Ikatan Mahasiswa Muhammadiyah, ruang <strong>Imam of Training (IoT)</strong> berperan sebagai kompas spiritual, pembiasaan adab profetik, serta penguatan tradisi literasi Qur'ani bagi seluruh calon instruktur.
+        </p>
+        <p>
+          Seluruh input penilaian melalui web ini terhubung langsung ke <s

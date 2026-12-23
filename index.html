@@ -534,7 +534,6 @@
     <button class="nav-btn" data-tab="hpt">3. Bacaan Sholat (HPT)</button>
     <button class="nav-btn" data-tab="games">4. Games Ke-IoT-an</button>
     <button class="nav-btn" data-tab="tadabur">5. Konsep Tadabur Makna</button>
-    <button class="nav-btn" data-tab="penilaian">6. Absensi &amp; Penilaian</button>
   </nav>
 
   <main class="container">
@@ -682,283 +681,6 @@
       </div>
     </section>
 
-    <!-- ==================== 6. ABSENSI & PENILAIAN (PERSIS KODE UNGGAHAN) ==================== -->
-    <section class="tab-panel" id="tab-penilaian">
-      <div class="card">
-        <div class="sub-nav" id="penilaianSubNav">
-          <button class="sub-btn active" data-sub="rekap">Rekap &amp; Predikat (A–C)</button>
-          <button class="sub-btn" data-sub="absensi">Absensi S1–S6</button>
-          <button class="sub-btn" data-sub="input-hafalan">Input Hafalan (1–4)</button>
-          <button class="sub-btn" data-sub="penilaian-games">Penilaian Games</button>
-          <button class="sub-btn" data-sub="penilaian-tadabur">Penilaian Tadabur Makna</button>
-        </div>
-
-        <!-- SUB-TAB A: REKAP & PREDIKAT -->
-        <div class="sub-panel active" id="sub-rekap">
-          <div class="kpi-grid">
-            <div class="kpi-card maroon"><div class="kpi-label">Total Peserta</div><div class="kpi-value" id="kpiTotal">0</div></div>
-            <div class="kpi-card"><div class="kpi-label">Rata-rata Nilai</div><div class="kpi-value" id="kpiAvg">0.00</div></div>
-            <div class="kpi-card green"><div class="kpi-label">Sangat Baik (A)</div><div class="kpi-value" id="kpiA">0</div></div>
-            <div class="kpi-card blue"><div class="kpi-label">Baik (B)</div><div class="kpi-value" id="kpiB">0</div></div>
-            <div class="kpi-card red"><div class="kpi-label">Kurang (C)</div><div class="kpi-value" id="kpiC">0</div></div>
-          </div>
-          <div class="filters">
-            <input type="text" id="filterSearch" placeholder="Cari nama atau ID peserta..." style="min-width:220px;" />
-            <select id="filterKelompok">
-              <option value="">Semua Kelompok</option>
-              <option value="Kelompok 1">Kelompok 1</option>
-              <option value="Kelompok 2">Kelompok 2</option>
-              <option value="Kelompok 3">Kelompok 3</option>
-              <option value="Kelompok 4">Kelompok 4</option>
-              <option value="Kelompok 5">Kelompok 5</option>
-              <option value="Kelompok 6">Kelompok 6</option>
-            </select>
-            <select id="filterPredikat">
-              <option value="">Semua Predikat</option>
-              <option value="A">A (85–100)</option>
-              <option value="B">B (75–84.99)</option>
-              <option value="C">C (&lt; 75)</option>
-            </select>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>ID</th>
-                  <th>Nama Peserta</th>
-                  <th>Asal Delegasi</th>
-                  <th>Kelompok</th>
-                  <th class="text-center">Nilai Total</th>
-                  <th class="text-center">Predikat</th>
-                  <th>Catatan dari IoT</th>
-                </tr>
-              </thead>
-              <tbody id="rekapTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- SUB-TAB B: ABSENSI S1-S6 -->
-        <div class="sub-panel" id="sub-absensi">
-          <div class="filters" style="justify-content:space-between;">
-            <input type="text" id="filterAbsSearch" placeholder="Cari nama peserta..." style="min-width:220px;" />
-            <button class="btn btn-gold btn-sm" id="btnSaveAllAbs">💾 Simpan Semua Absensi</button>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>ID</th>
-                  <th>Nama</th>
-                  <th>Kel.</th>
-                  <th>S1</th><th>S2</th><th>S3</th><th>S4</th><th>S5</th><th>S6</th>
-                  <th class="text-center">%</th>
-                  <th class="text-center">Aksi</th>
-                </tr>
-              </thead>
-              <tbody id="absTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- SUB-TAB C: INPUT HAFALAN (1-4) -->
-        <div class="sub-panel" id="sub-input-hafalan">
-          <div class="grid-3" style="margin-bottom:14px;">
-            <div class="card" style="margin:0; border-top:4px solid var(--maroon); padding:12px;">
-              <strong style="font-size:0.82rem; color:var(--maroon);">Rubrik Bacaan Ayat (1–4)</strong>
-              <ul style="font-size:0.75rem; margin-left:16px; margin-top:4px;">
-                <li>1 = Mengulang hafalan 3x atau lebih</li>
-                <li>2 = Mengulang hafalan 1–2x</li>
-                <li>3 = Tidak mengulang &amp; lancar</li>
-                <li>4 = Hafal beserta terjemahnya</li>
-              </ul>
-            </div>
-            <div class="card" style="margin:0; border-top:4px solid var(--gold); padding:12px;">
-              <strong style="font-size:0.82rem; color:#9A7B16;">Rubrik Bacaan Hadis (1–4)</strong>
-              <ul style="font-size:0.75rem; margin-left:16px; margin-top:4px;">
-                <li>1 = Mengulang hafalan 3x atau lebih</li>
-                <li>2 = Mengulang hafalan 1–2x</li>
-                <li>3 = Lancar matan Bahasa Indonesia</li>
-                <li>4 = Hafal Bahasa Indonesia &amp; Teks Arab</li>
-              </ul>
-            </div>
-            <div class="card" style="margin:0; border-top:4px solid var(--navy); padding:12px;">
-              <strong style="font-size:0.82rem; color:var(--navy);">Rubrik Bacaan Salat HPT (1–4)</strong>
-              <ul style="font-size:0.75rem; margin-left:16px; margin-top:4px;">
-                <li>1 = Tidak menghafal satu pun bacaan</li>
-                <li>2 = Menghafal hanya 2 bacaan</li>
-                <li>3 = Menghafal hanya 4 bacaan</li>
-                <li>4 = Menghafal semua bacaan sesuai HPT</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="filters">
-            <label for="hafParticipantSelect" style="font-weight:700; font-size:0.86rem;">Pilih Peserta:</label>
-            <select id="hafParticipantSelect" style="min-width:260px;"></select>
-            <button class="btn btn-maroon" id="btnSaveHafalan">💾 Simpan Hafalan ke Sheet</button>
-          </div>
-          <div id="hafScoresContainer"></div>
-        </div>
-
-        <!-- SUB-TAB D: PENILAIAN GAMES -->
-        <div class="sub-panel" id="sub-penilaian-games">
-          <div class="card" style="margin:0;">
-            <div class="card-title">
-              <span>Penilaian Games (Urutan Kelompok 1–6)</span>
-              <button class="btn btn-gold btn-sm" id="btnSaveAllGames">💾 Simpan Semua Kelompok</button>
-            </div>
-            <p style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;">
-              Masukkan poin yang diperoleh setiap kelompok selama games berlangsung, lalu klik <strong>Simpan</strong> untuk langsung mengirimkan nilai ke Google Spreadsheet.
-            </p>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th style="width:160px;">Kelompok</th>
-                    <th class="text-center">Poin Games 1<br/><span style="font-weight:400; font-size:0.72rem;">(Family 100)</span></th>
-                    <th class="text-center">Poin Games 2<br/><span style="font-weight:400; font-size:0.72rem;">(TTS)</span></th>
-                    <th class="text-center" style="width:130px;">Aksi</th>
-                  </tr>
-                </thead>
-                <tbody id="gamesTableBody"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-        <!-- SUB-TAB E: PENILAIAN TADABUR MAKNA -->
-        <div class="sub-panel" id="sub-penilaian-tadabur">
-          <div class="filters">
-            <label for="tadGrpSelect" style="font-weight:700; font-size:0.86rem;">Pilih Kelompok:</label>
-            <select id="tadGrpSelect" style="min-width:240px;">
-              <option value="Kelompok 1">Kelompok 1 — QS. Al-Baqarah: 148</option>
-              <option value="Kelompok 2">Kelompok 2 — QS. Ali 'Imran: 104</option>
-              <option value="Kelompok 3">Kelompok 3 — QS. Ali 'Imran: 110</option>
-              <option value="Kelompok 4">Kelompok 4 — QS. An-Nisa': 9</option>
-              <option value="Kelompok 5">Kelompok 5 — QS. Al-Ahzab: 21</option>
-              <option value="Kelompok 6">Kelompok 6 — QS. Al-'Alaq: 1–5</option>
-            </select>
-          </div>
-
-          <div class="card" style="margin-bottom:14px;">
-            <div class="card-title">Penilaian Tadabur Makna (Skala 1–4)</div>
-            <p style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;">
-              <strong>Skala:</strong> 1 = Kurang &bull; 2 = Cukup &bull; 3 = Baik &bull; 4 = Sangat Baik
-            </p>
-            <div class="grid-3">
-              <div>
-                <h4 style="font-size:0.86rem; color:var(--maroon); margin-bottom:8px;">Afektif (AF-1 s/d AF-4)</h4>
-                <div class="field-group"><label>AF-1 Adab &amp; Kekhusyukan</label><input type="number" id="tad_af1" min="1" max="4" value="3" /></div>
-                <div class="field-group"><label>AF-2 Kerjasama Tim</label><input type="number" id="tad_af2" min="1" max="4" value="3" /></div>
-                <div class="field-group"><label>AF-3 Kedisiplinan Waktu</label><input type="number" id="tad_af3" min="1" max="4" value="3" /></div>
-                <div class="field-group"><label>AF-4 Tanggung Jawab Amanah</label><input type="number" id="tad_af4" min="1" max="4" value="3" /></div>
-              </div>
-              <div>
-                <h4 style="font-size:0.86rem; color:var(--navy); margin-bottom:8px;">Kognitif (KG-1 s/d KG-4)</h4>
-                <div class="field-group"><label>KG-1 Akurasi Terjemah</label><input type="number" id="tad_kg1" min="1" max="4" value="3" /></div>
-                <div class="field-group"><label>KG-2 Kedalaman Tafsir</label><input type="number" id="tad_kg2" min="1" max="4" value="3" /></div>
-                <div class="field-group"><label>KG-3 Kontekstualisasi Perkaderan</label><input type="number" id="tad_kg3" min="1" max="4" value="3" /></div>
-                <div class="field-group"><label>KG-4 Ketepatan Argumen</label><input type="number" id="tad_kg4" min="1" max="4" value="3" /></div>
-              </div>
-              <div>
-                <h4 style="font-size:0.86rem; color:#374151; margin-bottom:8px;">Psikomotorik (PS-1 s/d PS-3)</h4>
-                <div class="field-group"><label>PS-1 Kreativitas Media</label><input type="number" id="tad_ps1" min="1" max="4" value="3" /></div>
-                <div class="field-group"><label>PS-2 Kualitas Presentasi</label><input type="number" id="tad_ps2" min="1" max="4" value="3" /></div>
-                <div class="field-group"><label>PS-3 Manajemen Tanya Jawab</label><input type="number" id="tad_ps3" min="1" max="4" value="3" /></div>
-              </div>
-            </div>
-            <button class="btn btn-gold" id="btnSaveTadabur">💾 Simpan Nilai Tadabur Makna</button>
-          </div>
-
-          <!-- Rubrik / Indikator Objektif Penilaian Tadabur Makna -->
-          <div class="card" style="margin:0;">
-            <div class="card-title">Rubrik / Indikator Objektif Penilaian Tadabur Makna (1–4)</div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Dimensi</th>
-                    <th>Kode</th>
-                    <th>Aspek Penilaian</th>
-                    <th>Indikator Objektif (Skor 4 = Sangat Baik / Skor 3 = Sebagian Besar / Skor 2 = Dasar / Skor 1 = Belum Muncul)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong style="color:var(--maroon);">Afektif</strong></td>
-                    <td><strong>AF-1</strong></td>
-                    <td>Adab &amp; Kekhusyukan</td>
-                    <td>Membuka &amp; menutup sesi dengan salam/doa, bersikap santun selama tadabur, dan menjaga ketenangan saat ayat dibacakan.</td>
-                  </tr>
-                  <tr>
-                    <td><strong style="color:var(--maroon);">Afektif</strong></td>
-                    <td><strong>AF-2</strong></td>
-                    <td>Kerjasama Tim</td>
-                    <td>Seluruh anggota kelompok terlibat berkontribusi aktif, tidak didominasi 1–2 orang, dan saling mendukung saat paparan.</td>
-                  </tr>
-                  <tr>
-                    <td><strong style="color:var(--maroon);">Afektif</strong></td>
-                    <td><strong>AF-3</strong></td>
-                    <td>Kedisiplinan Waktu</td>
-                    <td>Hadir tepat waktu pada sesi Subuh dan menyelesaikan paparan sesuai alokasi durasi 7–8 menit tanpa molor.</td>
-                  </tr>
-                  <tr>
-                    <td><strong style="color:var(--maroon);">Afektif</strong></td>
-                    <td><strong>AF-4</strong></td>
-                    <td>Tanggung Jawab Amanah</td>
-                    <td>Materi dan media kreatif dikumpulkan sebelum tenggat dan siap digunakan tanpa kendala teknis yang tidak disiapkan.</td>
-                  </tr>
-                  <tr>
-                    <td><strong style="color:var(--navy);">Kognitif</strong></td>
-                    <td><strong>KG-1</strong></td>
-                    <td>Akurasi Terjemah</td>
-                    <td>Terjemahan ayat tepat sesuai rujukan resmi dan mampu menyoroti minimal 2–3 kata kunci utama ayat.</td>
-                  </tr>
-                  <tr>
-                    <td><strong style="color:var(--navy);">Kognitif</strong></td>
-                    <td><strong>KG-2</strong></td>
-                    <td>Kedalaman Tafsir</td>
-                    <td>Mencantumkan minimal 1 rujukan kitab tafsir (mufasir Indonesia/klasik) dan menjelaskan asbabun nuzul/makna pokok secara runtut.</td>
-                  </tr>
-                  <tr>
-                    <td><strong style="color:var(--navy);">Kognitif</strong></td>
-                    <td><strong>KG-3</strong></td>
-                    <td>Kontekstualisasi Perkaderan</td>
-                    <td>Mengaitkan pesan ayat secara tajam dengan minimal 1 problem realitas perkaderan IMM hari ini dan menawarkan gagasan aksi.</td>
-                  </tr>
-                  <tr>
-                    <td><strong style="color:var(--navy);">Kognitif</strong></td>
-                    <td><strong>KG-4</strong></td>
-                    <td>Ketepatan Argumen</td>
-                    <td>Jawaban saat sesi diskusi logis, berbasis dalil/rujukan, dan tidak menyimpang dari konteks tema.</td>
-                  </tr>
-                  <tr>
-                    <td><strong style="color:#374151;">Psikomotorik</strong></td>
-                    <td><strong>PS-1</strong></td>
-                    <td>Kreativitas Media</td>
-                    <td>Media kreatif (poster/video/infografis/slide) menarik, terbaca jelas, proporsional, dan mendukung pemahaman audiens.</td>
-                  </tr>
-                  <tr>
-                    <td><strong style="color:#374151;">Psikomotorik</strong></td>
-                    <td><strong>PS-2</strong></td>
-                    <td>Kualitas Presentasi</td>
-                    <td>Penyampaian komunikatif, artikulasi jelas, kontak mata baik, dan tidak sekadar membaca teks naskah.</td>
-                  </tr>
-                  <tr>
-                    <td><strong style="color:#374151;">Psikomotorik</strong></td>
-                    <td><strong>PS-3</strong></td>
-                    <td>Manajemen Tanya Jawab</td>
-                    <td>Mampu mengelola pertanyaan/tanggapan audiens dengan tenang, terstruktur, dan menutup dengan kesimpulan yang mengena.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
   </main>
 
   <footer>
@@ -970,12 +692,6 @@
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyrsCPU3Xl3w8Z69Uw2uRBE2AMvHw4uPGKAV3b0gqxFr63yUsOmGp5RiRvQINU1SXpW/exec";
-
-    const HAFALAN_ITEMS = [
-      "Al-Baqarah 148", "Ali Imran 104", "Ali Imran 110",
-      "An-Nisa' 9", "Al-Ahzab 21", "Al-'Alaq 1-5", "Hadis Arbain No. 2",
-      "Iftitah", "Ruku'", "I'tidal", "Sujud", "Duduk 2 Sujud", "Tasyahud Akhir"
-    ];
 
     const AYAT_HADIS_DATA = [
       {
@@ -1061,35 +777,15 @@
       }
     ];
 
-    // State Default Bersih (tanpa data dummy — murni mengikuti Google Spreadsheet)
-    function createDefaultState() {
-      return {
-        participants: [],
-        games1: {
-          "Kelompok 1": [0, 0, 0, 0], "Kelompok 2": [0, 0, 0, 0],
-          "Kelompok 3": [0, 0, 0, 0], "Kelompok 4": [0, 0, 0, 0],
-          "Kelompok 5": [0, 0, 0, 0], "Kelompok 6": [0, 0, 0, 0]
-        },
-        games2: {
-          "Kelompok 1": [0, 0, 0], "Kelompok 2": [0, 0, 0],
-          "Kelompok 3": [0, 0, 0], "Kelompok 4": [0, 0, 0],
-          "Kelompok 5": [0, 0, 0], "Kelompok 6": [0, 0, 0]
-        },
-        tadabur: {
-          "Kelompok 1": { af: [0,0,0,0], kg: [0,0,0,0], ps: [0,0,0] },
-          "Kelompok 2": { af: [0,0,0,0], kg: [0,0,0,0], ps: [0,0,0] },
-          "Kelompok 3": { af: [0,0,0,0], kg: [0,0,0,0], ps: [0,0,0] },
-          "Kelompok 4": { af: [0,0,0,0], kg: [0,0,0,0], ps: [0,0,0] },
-          "Kelompok 5": { af: [0,0,0,0], kg: [0,0,0,0], ps: [0,0,0] },
-          "Kelompok 6": { af: [0,0,0,0], kg: [0,0,0,0], ps: [0,0,0] }
-        }
-      };
-    }
-
-    let appState = createDefaultState();
+    let appState = { participants: [] };
     try {
       const saved = localStorage.getItem("iot_pidnas_2026_state_v37");
-      if (saved) appState = JSON.parse(saved);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && Array.isArray(parsed.participants)) {
+          appState.participants = parsed.participants;
+        }
+      }
     } catch (e) {}
 
     function saveLocal() {
@@ -1108,55 +804,16 @@
       document.getElementById("syncText").textContent = text;
     }
 
-    // Normalisasi string ID & Kelompok agar tahan spasi/huruf besar-kecil
     function normKey(s) {
       return String(s || "").trim().replace(/\s+/g, " ");
     }
 
-    // Perhitungan Nilai Total: prioritaskan angka resmi dari sheet Dashboard_Rekap jika tersedia,
-    // jika tidak hitung lokal menggunakan bobot master Excel.
-    function calcParticipantTotal(p) {
-      const hadirCount = p.sessions.filter(s => s === "Hadir").length;
-      const absScore = (hadirCount / 6) * 100;
-
-      if (typeof p.sheetTotal === "number" && !isNaN(p.sheetTotal) && p.sheetTotal >= 0) {
-        const predFromSheet = normKey(p.sheetPredikat).toUpperCase();
-        const pred = ["A", "B", "C"].includes(predFromSheet)
-          ? predFromSheet
-          : (p.sheetTotal >= 85 ? "A" : (p.sheetTotal >= 75 ? "B" : "C"));
-        return { total: p.sheetTotal, pred, absPct: absScore };
-      }
-
-      const validHaf = p.hafalan.map(Number).filter(n => !isNaN(n) && n > 0);
-      const hafAvg = validHaf.length ? validHaf.reduce((a,b) => a+b, 0) / validHaf.length : 0;
-      const hafScore = hafAvg * 25;
-
-      const grpKey = normKey(p.kelompok);
-      const g1Arr = appState.games1[grpKey] || [0,0,0,0];
-      const g1Total = g1Arr.reduce((a,b) => a + (Number(b)||0), 0);
-      const g1Norm = Math.min(100, g1Total / 3.2);
-
-      const g2Arr = appState.games2[grpKey] || [0,0,0];
-      const g2Total = g2Arr.reduce((a,b) => a + (Number(b)||0), 0);
-      const g2Norm = Math.min(100, g2Total / 2.3);
-
-      const tad = appState.tadabur[grpKey] || { af:[0,0,0,0], kg:[0,0,0,0], ps:[0,0,0] };
-      const afAvg = tad.af.reduce((a,b)=>a+Number(b||0),0) / 4;
-      const kgAvg = tad.kg.reduce((a,b)=>a+Number(b||0),0) / 4;
-      const psAvg = tad.ps.reduce((a,b)=>a+Number(b||0),0) / 3;
-      const tadScore = ((afAvg + kgAvg + psAvg) / 3) * 25;
-
-      const total = absScore*0.2 + hafScore*0.3 + g1Norm*0.125 + g2Norm*0.125 + tadScore*0.25;
-      const pred = total >= 85 ? "A" : (total >= 75 ? "B" : "C");
-      return { total, pred, absPct: absScore };
-    }
-
-    // Chart.js Progres Hafalan
+    // Chart.js Progres Hafalan (Persis sama dengan sistem pada kode unggahan terbaru)
     let hafalanChart = null;
     function updateChart() {
       const dist = [0, 0, 0, 0, 0, 0, 0, 0];
       appState.participants.forEach(p => {
-        const done = p.hafalan.slice(0, 7).filter(v => Number(v) >= 1).length;
+        const done = (p.hafalan || []).slice(0, 7).filter(v => Number(v) >= 1).length;
         dist[Math.min(7, done)]++;
       });
       const ctx = document.getElementById("hafalanChart").getContext("2d");
@@ -1186,51 +843,7 @@
       });
     }
 
-    // Sinkronisasi 2 Arah Cepat (Bulk Sync): 1x POST seluruh data Web ke Spreadsheet, lalu 1x GET data terbaru ke Web
-    async function syncTwoWay() {
-      const btn = document.getElementById("btnSyncNow");
-      const origText = btn ? btn.textContent : "🔄 Sinkronkan Data";
-      if (btn) {
-        btn.disabled = true;
-        btn.textContent = "⏳ Sinkronisasi...";
-      }
-      setSyncStatus("loading", "Sinkronisasi 2 arah (Bulk)...");
-      saveLocal();
-
-      try {
-        // 1. Kirim SELURUH state dalam 1x POST (Bulk Sync)
-        const payload = {
-          type: "sync_all",
-          participants: appState.participants.map(p => ({
-            id: p.id,
-            sessions: p.sessions,
-            hafalan: p.hafalan,
-            catatan: p.catatan || ""
-          })),
-          games1: appState.games1,
-          games2: appState.games2,
-          tadabur: appState.tadabur
-        };
-
-        await sendToSheet(payload, null, true);
-
-        // 2. Tarik kembali data terbaru dari Google Spreadsheet ke Web (1x GET)
-        setSyncStatus("loading", "Memuat data terbaru dari Spreadsheet...");
-        await loadDataFromSheet();
-        showToast("Sinkronisasi 2 arah cepat selesai! Web & Spreadsheet sudah sinkron.", "success");
-      } catch (err) {
-        console.error("Error syncTwoWay:", err);
-        setSyncStatus("offline", "Sinkronisasi gagal");
-        showToast("Gagal sinkronisasi 2 arah — cek koneksi & Code.gs.", "error");
-      } finally {
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = origText;
-        }
-      }
-    }
-
-    // Fetch GET dari Google Apps Script (exact logic dari kode unggahan)
+    // Fetch GET dari Google Apps Script (hanya untuk menyinkronkan grafik progres hafalan)
     async function loadDataFromSheet() {
       setSyncStatus("loading", "Menyinkronkan...");
       try {
@@ -1245,12 +858,7 @@
               if (!id) return;
               newParticipants.push({
                 id,
-                nama: row[1] || id,
-                asal: row[2] || "",
-                kelompok: normKey(row[3]) || "",
-                sessions: row.slice(4, 10).map(s => normKey(s)),
-                hafalan: [0,0,0,0,0,0,0,0,0,0,0,0,0],
-                catatan: ""
+                hafalan: [0,0,0,0,0,0,0,0,0,0,0,0,0]
               });
             });
             appState.participants = newParticipants;
@@ -1258,260 +866,27 @@
           if (Array.isArray(d.hafalan)) {
             d.hafalan.forEach(row => {
               const id = normKey(row[0]);
-              const p = appState.participants.find(x => normKey(x.id) === id);
+              let p = appState.participants.find(x => normKey(x.id) === id);
+              if (!p && id) {
+                p = { id, hafalan: [0,0,0,0,0,0,0,0,0,0,0,0,0] };
+                appState.participants.push(p);
+              }
               if (p) p.hafalan = row.slice(4, 17).map(v => v === "" ? 0 : Number(v));
             });
           }
-          if (Array.isArray(d.dashboard)) {
-            d.dashboard.forEach(row => {
-              const id = normKey(row[0]);
-              const p = appState.participants.find(x => normKey(x.id) === id);
-              if (p) {
-                const rawTotal = row[4];
-                if (rawTotal !== "" && rawTotal !== null && rawTotal !== undefined && !isNaN(Number(rawTotal))) {
-                  p.sheetTotal = Number(rawTotal);
-                } else {
-                  delete p.sheetTotal;
-                }
-                p.sheetPredikat = row[5] ? normKey(row[5]) : "";
-                p.catatan = row[6] || "";
-              }
-            });
-          }
-          if (Array.isArray(d.games1)) {
-            d.games1.forEach(row => {
-              const grp = normKey(row[0]);
-              if (grp) appState.games1[grp] = [Number(row[2])||0, Number(row[3])||0, Number(row[4])||0, Number(row[5])||0];
-            });
-          }
-          if (Array.isArray(d.games2)) {
-            d.games2.forEach(row => {
-              const grp = normKey(row[0]);
-              if (grp) appState.games2[grp] = [Number(row[2])||0, Number(row[3])||0, Number(row[4])||0];
-            });
-          }
-          if (Array.isArray(d.tadabur)) {
-            d.tadabur.forEach(row => {
-              const grp = normKey(row[0]);
-              if (grp) {
-                appState.tadabur[grp] = {
-                  af: [Number(row[2])||0, Number(row[3])||0, Number(row[4])||0, Number(row[5])||0],
-                  kg: [Number(row[7])||0, Number(row[8])||0, Number(row[9])||0, Number(row[10])||0],
-                  ps: [Number(row[12])||0, Number(row[13])||0, Number(row[14])||0]
-                };
-              }
-            });
-          }
           saveLocal();
-          renderAll();
+          updateChart();
           document.getElementById("lastUpdated").textContent = "Terakhir diperbarui: " + new Date().toLocaleTimeString("id-ID");
           setSyncStatus("online", "Tersinkron Online");
-          showToast("Data berhasil disinkronkan dari Google Sheets!");
+          showToast("Data grafik berhasil disinkronkan dari Google Sheets!");
           return;
         }
         throw new Error("Format respons tidak sesuai");
       } catch (err) {
         setSyncStatus("offline", "Mode Lokal / Offline");
-        renderAll();
+        updateChart();
         showToast("Gagal terhubung ke Sheets — menggunakan data lokal.", "error");
       }
-    }
-
-    // POST ke Google Apps Script dengan fallback aman & log error jelas
-    async function sendToSheet(payload, successMsg, skipRender = false) {
-      setSyncStatus("loading", "Menyimpan...");
-      saveLocal();
-      if (!skipRender) renderAll();
-      try {
-        const res = await fetch(SCRIPT_URL, {
-          method: "POST",
-          redirect: "follow",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-        const text = await res.text();
-        let json = null;
-        try { json = JSON.parse(text); } catch (_) {}
-        if (json && json.status === "ok") {
-          setSyncStatus("online", "Tersinkron Online");
-          showToast(successMsg || json.message);
-          return true;
-        }
-        if (res.ok) {
-          // Apps Script merespons HTTP 200 (misal HTML redirect sukses)
-          setSyncStatus("online", "Tersinkron Online");
-          showToast(successMsg || "Data terkirim ke Spreadsheet!");
-          return true;
-        }
-        throw new Error((json && json.message) ? json.message : ("HTTP " + res.status));
-      } catch (err) {
-        console.error("Gagal POST ke Sheets:", err);
-        // Fallback no-cors agar request tetap sampai ke Apps Script meskipun browser memblokir bacaan respons
-        try {
-          await fetch(SCRIPT_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify(payload)
-          });
-          setSyncStatus("online", "Terkirim (Cek Sheet)");
-          showToast(successMsg || "Data dikirim ke Spreadsheet (mode no-cors).");
-          return true;
-        } catch (err2) {
-          setSyncStatus("offline", "Tersimpan Lokal");
-          showToast("Gagal terhubung ke Sheets — tersimpan di browser.", "error");
-          return false;
-        }
-      }
-    }
-
-    // Render Rekap & KPI
-    function renderRekap() {
-      const q = document.getElementById("filterSearch").value.toLowerCase();
-      const fk = document.getElementById("filterKelompok").value;
-      const fp = document.getElementById("filterPredikat").value;
-
-      let sum = 0, cA = 0, cB = 0, cC = 0;
-      const computed = appState.participants.map(p => {
-        const r = calcParticipantTotal(p);
-        sum += r.total;
-        if (r.pred === "A") cA++; else if (r.pred === "B") cB++; else cC++;
-        return { p, ...r };
-      });
-
-      document.getElementById("kpiTotal").textContent = computed.length;
-      document.getElementById("kpiAvg").textContent = (computed.length ? sum / computed.length : 0).toFixed(2);
-      document.getElementById("kpiA").textContent = cA;
-      document.getElementById("kpiB").textContent = cB;
-      document.getElementById("kpiC").textContent = cC;
-
-      const filtered = computed.filter(x => {
-        const matchQ = !q || x.p.nama.toLowerCase().includes(q) || x.p.id.toLowerCase().includes(q);
-        const matchK = !fk || x.p.kelompok === fk;
-        const matchP = !fp || x.pred === fp;
-        return matchQ && matchK && matchP;
-      });
-
-      document.getElementById("rekapTableBody").innerHTML = filtered.map(x => `
-        <tr>
-          <td><strong>${x.p.id}</strong></td>
-          <td>${x.p.nama}</td>
-          <td>${x.p.asal}</td>
-          <td>${x.p.kelompok}</td>
-          <td class="text-center"><strong>${x.total.toFixed(2)}</strong></td>
-          <td class="text-center"><span class="badge badge-${x.pred}">${x.pred}</span></td>
-          <td>
-            <div style="display:flex; gap:6px; min-width:210px;">
-              <input type="text" class="cat-input" data-id="${x.p.id}" value="${(x.p.catatan || "").replace(/"/g, "&quot;")}" placeholder="Tambah catatan..." style="flex:1; padding:5px 8px;" />
-              <button class="btn btn-navy btn-sm btn-save-cat" data-id="${x.p.id}">Simpan</button>
-            </div>
-          </td>
-        </tr>
-      `).join("");
-    }
-
-    // Render Absensi Table
-    function renderAbsensi() {
-      const q = document.getElementById("filterAbsSearch").value.toLowerCase();
-      const list = appState.participants.filter(p => !q || p.nama.toLowerCase().includes(q) || p.id.toLowerCase().includes(q));
-      document.getElementById("absTableBody").innerHTML = list.map(p => {
-        const pct = Math.round((p.sessions.filter(s => s === "Hadir").length / 6) * 100);
-        const selects = p.sessions.map((s, idx) => {
-          const stClass = s ? ("status-" + s.toLowerCase()) : "";
-          return `
-          <td>
-            <select class="abs-sel ${stClass}" data-id="${p.id}" data-idx="${idx}">
-              <option value="" ${!s?"selected":""}>—</option>
-              <option value="Hadir" ${s==="Hadir"?"selected":""}>Hadir</option>
-              <option value="Izin" ${s==="Izin"?"selected":""}>Izin</option>
-              <option value="Sakit" ${s==="Sakit"?"selected":""}>Sakit</option>
-              <option value="Alpa" ${s==="Alpa"?"selected":""}>Alpa</option>
-            </select>
-          </td>
-        `;
-        }).join("");
-        return `
-          <tr>
-            <td><strong>${p.id}</strong></td>
-            <td>${p.nama}</td>
-            <td>${p.kelompok.replace("Kelompok ", "K")}</td>
-            ${selects}
-            <td class="text-center"><strong>${pct}%</strong></td>
-            <td class="text-center"><button class="btn btn-maroon btn-sm btn-save-abs" data-id="${p.id}">Simpan</button></td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    // Render Input Hafalan (1-4 Buttons)
-    function renderHafalanSelect() {
-      const sel = document.getElementById("hafParticipantSelect");
-      if (!appState.participants.length) {
-        sel.innerHTML = `<option value="">Menunggu sinkronisasi data...</option>`;
-        document.getElementById("hafScoresContainer").innerHTML = `<div class="card" style="text-align:center; color:var(--muted);">Belum ada data peserta. Pastikan terhubung ke Google Spreadsheet lalu klik <strong>Sinkronkan Data</strong>.</div>`;
-        return;
-      }
-      const current = sel.value && appState.participants.some(p => p.id === sel.value)
-        ? sel.value
-        : appState.participants[0].id;
-      sel.innerHTML = appState.participants.map(p => `<option value="${p.id}">${p.id} — ${p.nama} (${p.kelompok})</option>`).join("");
-      sel.value = current;
-      renderHafalanScores();
-    }
-
-    function renderHafalanScores() {
-      const pid = document.getElementById("hafParticipantSelect").value;
-      const p = appState.participants.find(x => x.id === pid);
-      if (!p) return;
-      document.getElementById("hafScoresContainer").innerHTML = HAFALAN_ITEMS.map((item, idx) => {
-        const cat = idx < 6 ? "Ayat Perkaderan" : (idx === 6 ? "Hadis Arbain No. 2" : "Bacaan Salat HPT");
-        const val = Number(p.hafalan[idx]) || 0;
-        const btns = [1, 2, 3, 4].map(n => `<button class="score-btn ${val===n?'active':''}" data-idx="${idx}" data-val="${n}">${n}</button>`).join("");
-        return `
-          <div class="score-row">
-            <div><span class="score-label">${idx+1}. ${item}</span><span class="score-cat">${cat}</span></div>
-            <div class="score-btns">${btns}</div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    // Render Games Table (Kelompok 1-6)
-    function renderGroupForm() {
-      const tbody = document.getElementById("gamesTableBody");
-      if (!tbody) return;
-      const groups = ["Kelompok 1", "Kelompok 2", "Kelompok 3", "Kelompok 4", "Kelompok 5", "Kelompok 6"];
-      tbody.innerHTML = groups.map((grp, i) => {
-        const g1Arr = appState.games1[grp] || [0,0,0,0];
-        const g1Sum = Number(g1Arr[0]) || 0;
-        const g2Arr = appState.games2[grp] || [0,0,0];
-        const g2Sum = Number(g2Arr[0]) || 0;
-        return `
-          <tr>
-            <td><strong>${grp}</strong></td>
-            <td class="text-center">
-              <input type="number" class="g1-total-input" data-grp="${grp}" min="0" max="500" value="${g1Sum}" style="width:110px; text-align:center; font-weight:700;" />
-            </td>
-            <td class="text-center">
-              <input type="number" class="g2-total-input" data-grp="${grp}" min="0" max="500" value="${g2Sum}" style="width:110px; text-align:center; font-weight:700;" />
-            </td>
-            <td class="text-center">
-              <button class="btn btn-navy btn-sm btn-save-game-row" data-grp="${grp}">💾 Simpan</button>
-            </td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    // Render Tadabur Form
-    function renderTadaburForm() {
-      const sel = document.getElementById("tadGrpSelect");
-      if (!sel) return;
-      const grp = sel.value;
-      const tad = appState.tadabur[grp] || { af:[0,0,0,0], kg:[0,0,0,0], ps:[0,0,0] };
-      ["tad_af1","tad_af2","tad_af3","tad_af4"].forEach((id,i)=>document.getElementById(id).value=tad.af[i]);
-      ["tad_kg1","tad_kg2","tad_kg3","tad_kg4"].forEach((id,i)=>document.getElementById(id).value=tad.kg[i]);
-      ["tad_ps1","tad_ps2","tad_ps3"].forEach((id,i)=>document.getElementById(id).value=tad.ps[i]);
     }
 
     function renderAyatHadis() {
@@ -1544,36 +919,10 @@
       `).join("");
     }
 
-    const F100_DATA = [
-      { ans: "Religius & Taat Ibadah sesuai HPT", pts: 35, open: false },
-      { ans: "Berilmu Luas & Gemar Literasi", pts: 25, open: false },
-      { ans: "Teladan (Uswah Hasanah) bagi Kader", pts: 20, open: false },
-      { ans: "Disiplin, Amanah & Komunikatif", pts: 12, open: false },
-      { ans: "Peduli Sosial & Membumi", pts: 8, open: false }
-    ];
-    function renderF100() {
-      document.getElementById("f100Board").innerHTML = F100_DATA.map((d, i) => `
-        <div class="f100-row ${d.open ? 'open' : 'closed'}" data-idx="${i}">
-          <span>${i + 1}. ${d.open ? d.ans : '••••••••••••••••••••'}</span>
-          <span>${d.open ? d.pts + ' pts' : '?'}</span>
-        </div>
-      `).join("");
-    }
-
-    function renderAll() {
-      updateChart();
-      renderRekap();
-      renderAbsensi();
-      renderHafalanSelect();
-      renderGroupForm();
-      renderTadaburForm();
-    }
-
     document.addEventListener("DOMContentLoaded", () => {
       renderAyatHadis();
       renderHPT();
-      // Games kini menggunakan thumbnail eksternal
-      renderAll();
+      updateChart();
 
       // Main Tab Navigation
       document.getElementById("mainNav").addEventListener("click", (e) => {
@@ -1583,16 +932,6 @@
         document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
         btn.classList.add("active");
         document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
-      });
-
-      // Sub Tab Navigation (Penilaian)
-      document.getElementById("penilaianSubNav").addEventListener("click", (e) => {
-        const btn = e.target.closest(".sub-btn");
-        if (!btn) return;
-        document.querySelectorAll(".sub-btn").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".sub-panel").forEach(p => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById("sub-" + btn.dataset.sub).classList.add("active");
       });
 
       // Toggle Dalil Individual
@@ -1629,167 +968,12 @@
       // Sync Button
       document.getElementById("btnSyncNow").addEventListener("click", loadDataFromSheet);
 
-      // Filters
-      ["filterSearch","filterKelompok","filterPredikat"].forEach(id => {
-        document.getElementById(id).addEventListener("input", renderRekap);
-      });
-      document.getElementById("filterAbsSearch").addEventListener("input", renderAbsensi);
-
-      // Save Catatan
-      document.getElementById("rekapTableBody").addEventListener("click", (e) => {
-        const btn = e.target.closest(".btn-save-cat");
-        if (!btn) return;
-        const id = btn.dataset.id;
-        const input = document.querySelector(`.cat-input[data-id="${id}"]`);
-        const p = appState.participants.find(x => x.id === id);
-        if (p) {
-          p.catatan = input.value;
-          sendToSheet({ type: "catatan", id, catatan: p.catatan }, `Catatan ${id} tersimpan!`).then(ok => { if (ok) loadDataFromSheet(); });
-        }
-      });
-
-      // Update warna penanda absensi & state lokal secara instan saat dropdown berubah
-      document.getElementById("absTableBody").addEventListener("change", (e) => {
-        const sel = e.target.closest(".abs-sel");
-        if (!sel) return;
-        const val = sel.value;
-        sel.classList.remove("status-hadir", "status-izin", "status-sakit", "status-alpa");
-        if (val) sel.classList.add("status-" + val.toLowerCase());
-        const p = appState.participants.find(x => x.id === sel.dataset.id);
-        if (p) {
-          p.sessions[Number(sel.dataset.idx)] = val;
-          saveLocal();
-        }
-      });
-
-      // Save Absensi (per peserta)
-      document.getElementById("absTableBody").addEventListener("click", (e) => {
-        const btn = e.target.closest(".btn-save-abs");
-        if (!btn) return;
-        const id = btn.dataset.id;
-        const p = appState.participants.find(x => x.id === id);
-        if (!p) return;
-        const sessions = Array.from(document.querySelectorAll(`.abs-sel[data-id="${id}"]`)).map(s => s.value);
-        p.sessions = sessions;
-        sendToSheet({ type: "absensi", id, sessions }, `Absensi ${id} tersimpan!`).then(ok => { if (ok) loadDataFromSheet(); });
-      });
-
-      // Save All Absensi (semua peserta sekaligus)
-      document.getElementById("btnSaveAllAbs").addEventListener("click", async () => {
-        const btnAll = document.getElementById("btnSaveAllAbs");
-        document.querySelectorAll(".abs-sel").forEach(sel => {
-          const p = appState.participants.find(x => x.id === sel.dataset.id);
-          if (p) p.sessions[Number(sel.dataset.idx)] = sel.value;
-        });
-        saveLocal();
-        btnAll.disabled = true;
-        const origText = btnAll.textContent;
-        btnAll.textContent = "⏳ Menyimpan...";
-        const ok = await sendToSheet({
-          type: "sync_all",
-          participants: appState.participants.map(p => ({ id: p.id, sessions: p.sessions }))
-        }, null, true);
-        if (ok) {
-          await loadDataFromSheet();
-          showToast("Semua data absensi berhasil disimpan & disinkronkan!");
-        } else {
-          renderAll();
-        }
-        btnAll.textContent = origText;
-        btnAll.disabled = false;
-      });
-
-      // Hafalan Select & Score Buttons
-      document.getElementById("hafParticipantSelect").addEventListener("change", renderHafalanScores);
-      document.getElementById("hafScoresContainer").addEventListener("click", (e) => {
-        const btn = e.target.closest(".score-btn");
-        if (!btn) return;
-        const pid = document.getElementById("hafParticipantSelect").value;
-        const p = appState.participants.find(x => x.id === pid);
-        if (!p) return;
-        p.hafalan[Number(btn.dataset.idx)] = Number(btn.dataset.val);
-        renderHafalanScores();
-      });
-      document.getElementById("btnSaveHafalan").addEventListener("click", () => {
-        const pid = document.getElementById("hafParticipantSelect").value;
-        const p = appState.participants.find(x => x.id === pid);
-        if (p) sendToSheet({ type: "hafalan", id: pid, scores: p.hafalan }, `Hafalan ${pid} tersimpan!`).then(ok => { if (ok) loadDataFromSheet(); });
-      });
-
-      // Games Table Saves (1x Bulk POST via sync_games atau berurutan + langsung refresh dari Spreadsheet)
-      document.getElementById("tadGrpSelect").addEventListener("change", renderTadaburForm);
-      document.getElementById("gamesTableBody").addEventListener("click", async (e) => {
-        const btn = e.target.closest(".btn-save-game-row");
-        if (!btn) return;
-        const grp = normKey(btn.dataset.grp);
-        const g1Val = Number(document.querySelector(`.g1-total-input[data-grp="${btn.dataset.grp}"]`).value) || 0;
-        const g2Val = Number(document.querySelector(`.g2-total-input[data-grp="${btn.dataset.grp}"]`).value) || 0;
-        appState.games1[grp] = [g1Val, 0, 0, 0];
-        appState.games2[grp] = [g2Val, 0, 0];
-        btn.disabled = true;
-        const origText = btn.textContent;
-        btn.textContent = "⏳...";
-        const ok1 = await sendToSheet({ type: "games1", kelompok: grp, poin: g1Val, scores: [g1Val, 0, 0, 0] }, null, true);
-        const ok2 = await sendToSheet({ type: "games2", kelompok: grp, poin: g2Val, scores: [g2Val, 0, 0] }, null, true);
-        if (ok1 && ok2) {
-          await loadDataFromSheet();
-          showToast(`Poin Games ${grp} (G1: ${g1Val}, G2: ${g2Val}) tersimpan & disinkronkan!`);
-        } else {
-          renderAll();
-        }
-        btn.textContent = origText;
-        btn.disabled = false;
-      });
-
-      document.getElementById("btnSaveAllGames").addEventListener("click", async () => {
-        const btnAll = document.getElementById("btnSaveAllGames");
-        const groups = ["Kelompok 1", "Kelompok 2", "Kelompok 3", "Kelompok 4", "Kelompok 5", "Kelompok 6"];
-        groups.forEach(grp => {
-          const g1El = document.querySelector(`.g1-total-input[data-grp="${grp}"]`);
-          const g2El = document.querySelector(`.g2-total-input[data-grp="${grp}"]`);
-          const g1Val = g1El ? (Number(g1El.value) || 0) : 0;
-          const g2Val = g2El ? (Number(g2El.value) || 0) : 0;
-          appState.games1[grp] = [g1Val, 0, 0, 0];
-          appState.games2[grp] = [g2Val, 0, 0];
-        });
-        saveLocal();
-        btnAll.disabled = true;
-        const origText = btnAll.textContent;
-        btnAll.textContent = "⏳ Menyimpan...";
-        const ok = await sendToSheet({
-          type: "sync_all",
-          games1: appState.games1,
-          games2: appState.games2
-        }, null, true);
-        if (ok) {
-          await loadDataFromSheet();
-          showToast("Semua poin Games (Kelompok 1–6) berhasil disimpan & disinkronkan!");
-        } else {
-          renderAll();
-        }
-        btnAll.textContent = origText;
-        btnAll.disabled = false;
-      });
-      document.getElementById("btnSaveTadabur").addEventListener("click", () => {
-        const grp = document.getElementById("tadGrpSelect").value;
-        const afektif = ["tad_af1","tad_af2","tad_af3","tad_af4"].map(id=>Number(document.getElementById(id).value)||3);
-        const kognitif = ["tad_kg1","tad_kg2","tad_kg3","tad_kg4"].map(id=>Number(document.getElementById(id).value)||3);
-        const psikomotor = ["tad_ps1","tad_ps2","tad_ps3"].map(id=>Number(document.getElementById(id).value)||3);
-        appState.tadabur[grp] = { af: afektif, kg: kognitif, ps: psikomotor };
-        sendToSheet({ type: "tadabur", kelompok: grp, afektif, kognitif, psikomotor }, `Nilai Tadabur ${grp} tersimpan!`).then(ok => { if (ok) loadDataFromSheet(); });
-      });
-
-
-
       // Auto-sync saat halaman dibuka
       loadDataFromSheet();
 
-      // Auto-refresh setiap 20 detik saat tab aktif & pengguna tidak sedang mengetik di input
+      // Auto-refresh setiap 20 detik saat tab aktif
       setInterval(() => {
-        if (document.hidden) return;
-        const active = document.activeElement;
-        const isTyping = active && (active.tagName === "INPUT" || active.tagName === "SELECT" || active.tagName === "TEXTAREA");
-        if (!isTyping) {
+        if (!document.hidden) {
           loadDataFromSheet();
         }
       }, 20000);
